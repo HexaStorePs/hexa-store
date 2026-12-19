@@ -422,6 +422,54 @@ header.top.scrolled{box-shadow:0 8px 30px rgba(0,0,0,.45);background:rgba(7,6,26
 .cover .tag,.cover .plat{z-index:3}
 
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.card{opacity:1;transform:none}}
+
+/* PlayStation Plus section */
+.plus{margin:8px 0 22px;position:relative;border-radius:22px;padding:18px;background:radial-gradient(120% 90% at 100% 0%,rgba(255,200,61,.16),transparent 55%),radial-gradient(90% 90% at 0% 100%,rgba(79,107,255,.22),transparent 60%),var(--bg2);border:1px solid var(--line);overflow:hidden}
+.plus[hidden]{display:none}
+.plus,.warr{scroll-margin-top:90px}
+.plus::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(120deg,rgba(255,255,255,.025) 0 2px,transparent 2px 14px);pointer-events:none}
+.plus-h{display:flex;align-items:center;gap:14px;margin-bottom:14px;position:relative}
+.plus-h img{width:54px;height:54px;object-fit:contain;filter:drop-shadow(0 4px 14px rgba(255,200,61,.45));animation:float 4s ease-in-out infinite}
+.plus-h h2{margin:0;font-size:20px}
+.plus-back{margin-inline-start:auto;background:rgba(255,255,255,.06);border:1px solid var(--line);color:var(--text);font:inherit;font-size:13px;font-weight:700;padding:8px 14px;border-radius:999px;cursor:pointer;transition:.2s}
+.plus-back:hover{border-color:var(--gold);color:var(--gold)}
+.plus-h h2 b{background:linear-gradient(90deg,var(--gold),#ff9f1c);-webkit-background-clip:text;background-clip:text;color:transparent}
+.plus-h p{margin:2px 0 0;color:var(--muted);font-size:13px}
+.plus-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;position:relative}
+.pt{--c:var(--blue);background:linear-gradient(180deg,rgba(255,255,255,.04),transparent),var(--card);border:1px solid var(--line);border-top:3px solid var(--c);border-radius:18px;padding:14px;display:flex;flex-direction:column;gap:10px;transition:transform .25s,box-shadow .25s,border-color .25s}
+.pt:hover{transform:translateY(-4px);box-shadow:0 14px 34px -12px var(--c);border-color:var(--c)}
+.pt.ext{--c:var(--gold)}
+.pt.dlx{--c:var(--pink)}
+.pt-top{display:flex;align-items:center;gap:10px}
+.pt-ic{width:44px;height:44px;display:grid;place-items:center;font-size:22px;border-radius:12px;background:color-mix(in srgb,var(--c) 22%,transparent);border:1px solid var(--c)}
+.pt-top small{color:var(--muted);font-size:11px;letter-spacing:.5px}
+.pt-top h3{margin:0;font-size:19px;color:var(--c)}
+.pt-pop{margin-inline-start:auto;font-size:11px;font-weight:800;background:var(--gold);color:#241500;border-radius:999px;padding:3px 9px}
+.pt ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:5px;font-size:13px;flex:1}
+.pt li::before{content:"✔";color:var(--c);font-weight:900;margin-inline-end:6px}
+.pt-m{display:flex;gap:6px;background:rgba(0,0,0,.25);border-radius:12px;padding:4px}
+.pt-m button{flex:1;border:0;background:none;color:var(--muted);font:inherit;font-weight:700;font-size:13px;padding:7px;border-radius:9px;cursor:pointer;transition:.2s}
+.pt-m button.on{background:var(--c);color:#120d2b}
+.pt .opts{margin-top:0}
+.chip.plusc{border-color:var(--gold);color:var(--gold2)}
+.chip.plusc.on{background:linear-gradient(135deg,var(--gold),#ff9f1c);color:#241500;border-color:transparent;box-shadow:0 4px 18px rgba(255,200,61,.45)}
+.grid[hidden],.meta[hidden]{display:none}
+
+/* warranty */
+.warr{margin:4px 0 18px;text-align:center}
+.warr h2{font-size:19px;margin:0 0 2px}
+.warr>p{color:var(--muted);margin:0 0 12px;font-size:13px}
+.warr-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;text-align:start}
+.wc{position:relative;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 18px 16px;display:flex;gap:14px;align-items:flex-start;overflow:hidden}
+.wc::after{content:"";position:absolute;inset:auto -30% -60% auto;width:200px;height:200px;border-radius:50%;background:radial-gradient(var(--c),transparent 70%);opacity:.18}
+.wc.y{--c:var(--ok)}
+.wc.l{--c:var(--gold)}
+.wb{flex:none;width:64px;height:72px;display:grid;place-items:center;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);background:var(--c);color:#0b0820;font-weight:900;font-size:18px;line-height:1.1;text-align:center}
+.wb.inf{font-size:30px}
+.wc h3{margin:2px 0 6px;font-size:16px}
+.wc p{margin:0;font-size:13.5px;color:#d9d3ff;line-height:1.7}
+.wc small{display:block;margin-top:8px;color:var(--muted);font-size:12px}
+.warr .qlink{margin-top:10px;display:inline-block}
 </style>
 </head>
 <body>
@@ -442,6 +490,15 @@ header.top.scrolled{box-shadow:0 8px 30px rgba(0,0,0,.45);background:rgba(7,6,26
     <h1>ألعاب <span>بلايستيشن</span> بأحسن سعر</h1>
     <p>اختار لعبتك، شوف سعرها، وكلمنا على ماسنجر أو واتساب وتستلمها فورًا.</p>  </section>
 
+  <section class="warr" id="warr">
+    <h2>🛡️ ضمان HEXA</h2>
+    <p>بنقف جنبك بعد الشراء، مش بس لحد ما تستلم</p>
+    <div class="warr-g">
+      <div class="wc y"><span class="wb">سنة<br>كاملة</span><div><h3>ضمان سنة على كل الأكونتات</h3><p>ضد الباند وأي مشكلة تانية تحصل في الأكونت طول السنة.</p><small>ماعدا المشاكل اللي سببها سوء استخدام شخصي.</small></div></div>
+      <div class="wc l"><span class="wb inf">∞</span><div><h3>ضمان مدى الحياة على الدعم الفني</h3><p>لو الأكونت خرج من جهازك في أي وقت بنرجّعهولك في ثواني، ولو قابلتك مشكلة في أي لعبة بنحلّهالك.</p></div></div>
+    </div>
+    <button class="qlink" type="button" data-guide="1">اعرف إزاي تحافظ على الضمان بتاعك</button>
+  </section>
   <div class="filters" id="filters">
     <span class="sp"></span>
     <select class="sel" id="sort">
@@ -453,6 +510,7 @@ header.top.scrolled{box-shadow:0 8px 30px rgba(0,0,0,.45);background:rgba(7,6,26
   </div>
   <div class="filters" id="genres" style="padding-top:0"></div>
   <section class="seen" id="seen" hidden></section>
+  <section class="plus" id="plus" hidden></section>
   <div class="meta"><span id="cnt"></span></div>
   <div class="grid" id="grid"><div class="sk"></div><div class="sk"></div><div class="sk"></div><div class="sk"></div><div class="sk"></div><div class="sk"></div><div class="sk"></div><div class="sk"></div></div>
 </main>
@@ -517,14 +575,14 @@ header.top.scrolled{box-shadow:0 8px 30px rgba(0,0,0,.45);background:rgba(7,6,26
   }
   function buildGenres() {
     const cnt = {};
-    ALL.forEach((g) => (g.genres || []).forEach((x) => (cnt[x] = (cnt[x] || 0) + 1)));
+    ALL.forEach((g) => !g.subscription && (g.genres || []).forEach((x) => (cnt[x] = (cnt[x] || 0) + 1)));
     const list = Object.entries(cnt).sort((a, b) => b[1] - a[1]).slice(0, 14);
     const extra = (CFG.chips || []).filter((c) => c && c.label && c.match)
       .map((c) => `<button class="chip hot${F.genre === "@" + c.match ? " on" : ""}" data-genre="@${esc(c.match)}">${esc(c.label)}</button>`).join("");
     const favN = FAV.filter((id) => ALL.some((g) => g.id === id)).length;
     const love = favN ? `<button class="chip love${F.genre === "♥" ? " on" : ""}" data-genre="♥">❤️ المفضلة (${favN})</button>` : "";
     if (!favN && F.genre === "♥") F.genre = "";
-    $("#genres").innerHTML = list.length ? `<button class="chip${F.genre ? "" : " on"}" data-genre="">كل الأنواع</button>` + love + extra +
+    $("#genres").innerHTML = list.length ? `<button class="chip${F.genre ? "" : " on"}" data-genre="">كل الأنواع</button>` + love + extra + (ALL.some((g) => g.subscription) ? `<button class="chip plusc${F.genre === "+plus" ? " on" : ""}" type="button" data-genre="+plus">👑 اشتراكات PS Plus</button>` : "") +
       list.map(([g]) => `<button class="chip${F.genre === g ? " on" : ""}" data-genre="${esc(g)}">${esc(g)}</button>`).join("") +
       `<button class="chip ask" type="button" data-guide="1">❓ Primary ولا Secondary؟</button>` : "";
   }
@@ -563,10 +621,11 @@ header.top.scrolled{box-shadow:0 8px 30px rgba(0,0,0,.45);background:rgba(7,6,26
   }
   function view() {
     const q = norm(F.q);
+    if (F.genre === "+plus" && !q) return [];
     const pool = q ? search(F.q) : ALL;
     // a chip from site.config.json → chips filters by name ("@<text>"); the others filter by genre
     const nm = F.genre.startsWith("@") ? norm(F.genre.slice(1)) : "";
-    let r = pool.filter((g) => !F.genre || (F.genre === "♥" ? isFav(g.id) : nm ? (g._c || (g._c = norm(g.name))).includes(nm) : (g.genres || []).includes(F.genre)));
+    let r = pool.filter((g) => !g.subscription || q || F.genre === "♥").filter((g) => !F.genre || (F.genre === "♥" ? isFav(g.id) : nm ? (g._c || (g._c = norm(g.name))).includes(nm) : (g.genres || []).includes(F.genre)));
     const s = F.sort;
     if (q && s === "name") return r; // search results stay in relevance order
     r.sort((a, b) => s === "low" ? minPrice(a) - minPrice(b) : s === "high" ? (minPrice(b) === Infinity ? -1 : minPrice(b)) - (minPrice(a) === Infinity ? -1 : minPrice(a))
@@ -619,6 +678,36 @@ header.top.scrolled{box-shadow:0 8px 30px rgba(0,0,0,.45);background:rgba(7,6,26
     box.innerHTML = `<h2>👀 شفتها قبل كده</h2><div class="seenRow">${list.map((i) => { const g = ALL[i]; return `<div class="mini" data-open="${i}">${g.cover ? `<img src="${esc(withW(g.cover, 240))}" alt="" loading="lazy" />` : '<img alt="" />'}<div><b>${esc(g.name)}</b><small>من ${fmt(minPrice(g))} ${esc(CFG.currency)}</small></div></div>`; }).join("")}</div>`;
     box.hidden = false;
   }
+  // ---- PlayStation Plus: its own section, one card per tier with a duration switch
+  const PLUS_TIERS = {
+    Essential: { ic: "🎮", c: "ess", perks: ["العب أونلاين مع صحابك", "ألعاب ببلاش كل شهر تفضل معاك طول الاشتراك", "حفظ ألعابك على السحابة"] },
+    Extra: { ic: "⭐", c: "ext", pop: true, perks: ["كل مميزات Essential", "مكتبة فيها مئات الألعاب تلعب منها اللي تحبه"] },
+    Deluxe: { ic: "👑", c: "dlx", perks: ["كل مميزات Extra", "ألعاب كلاسيك من أجيال بلايستيشن القديمة", "تجرّب ألعاب جديدة قبل ما تشتريها"] },
+  };
+  const PLM = {};
+  const plusTier = (g) => { const m = String(g.name).match(/Plus\s+(\w+)\s*-\s*(\d+)/i); return m ? { tier: m[1], months: Number(m[2]) } : null; };
+  const monthsTxt = (m) => m === 1 ? "شهر" : m <= 10 ? `${m} شهور` : `${m} شهر`;
+  function plusRow() {
+    const box = $("#plus");
+    const subs = ALL.map((g, i) => ({ g, i, t: plusTier(g) })).filter((x) => x.g.subscription && x.t);
+    if (!subs.length || F.q || F.genre !== "+plus") { box.hidden = true; return; }
+    const names = [...new Set(["Essential", "Extra", "Deluxe", ...subs.map((x) => x.t.tier)])];
+    const tiers = names.map((t) => ({ t, list: subs.filter((x) => x.t.tier === t).sort((a, b) => a.t.months - b.t.months) })).filter((x) => x.list.length);
+    box.innerHTML = `<div class="plus-h"><img src="assets/psplus.png" alt="PlayStation Plus" onerror="this.remove()" /><div><h2>اشتراكات <b>PlayStation Plus</b></h2><p>اختار الباقة والمدة، وضيفها للسلة زي أي لعبة</p></div><button class="plus-back" type="button" data-genre="">رجوع للألعاب ←</button></div>
+      <div class="plus-g">${tiers.map(({ t, list }) => {
+        const m = PLUS_TIERS[t] || { ic: "🎮", c: "ess", perks: [] };
+        let sel = PLM[t]; if (sel == null || !list[sel]) sel = list.length - 1;
+        const cur = list[sel], g = cur.g;
+        const opts = SLOTS.filter(([k]) => g.prices[k] != null).map(([k, l]) => optBtn(g, cur.i, k, l)).join("");
+        return `<article class="pt ${m.c}">
+          <div class="pt-top"><span class="pt-ic">${m.ic}</span><div><small>PlayStation Plus</small><h3>${esc(t)}</h3></div>${m.pop ? '<span class="pt-pop">الأكتر طلبًا</span>' : ""}</div>
+          <ul>${m.perks.map((p) => `<li>${esc(p)}</li>`).join("")}</ul>
+          ${list.length > 1 ? `<div class="pt-m">${list.map((x, n) => `<button type="button" class="${n === sel ? "on" : ""}" data-plm="${esc(t)}:${n}">${monthsTxt(x.t.months)}</button>`).join("")}</div>` : `<div class="pt-m"><button type="button" class="on">${monthsTxt(cur.t.months)}</button></div>`}
+          <div class="opts">${opts}</div>
+        </article>`;
+      }).join("")}</div>`;
+    box.hidden = false;
+  }
   function card(g, i) {
     const opts = SLOTS.filter(([k]) => g.prices[k] != null).map(([k, label]) => optBtn(g, i, k, label)).join("");
     const u = g.usd;
@@ -642,11 +731,14 @@ header.top.scrolled{box-shadow:0 8px 30px rgba(0,0,0,.45);background:rgba(7,6,26
     const r = view();
     const q = norm(F.q), exact = q && r.some((g) => norm(g.name).includes(q));
     const hint = q && r.length && !exact ? `<div class="hint">مفيش لعبة بالاسم ده بالظبط. دي أقرب نتايج لـ "${esc(F.q)}":</div>` : "";
+    const plusMode = F.genre === "+plus" && !q;
+    $("#grid").hidden = plusMode; $("#cnt").parentElement.hidden = plusMode;
     $("#grid").innerHTML = r.length ? hint + r.map((g) => card(g, ALL.indexOf(g))).join("") : '<div class="empty">مفيش لعبة بالاسم ده. جرّب كلمة تانية، أو كلمنا ونوفّرهالك.</div>';
     // no search/filter → the store's slogan; while searching or filtering → how many games matched
     $("#cnt").textContent = q || F.genre ? r.length + " لعبة" : (CFG.slogan || "أكبر مكتبة ألعاب بأرخص سعر وأفضل خدمة");
     $("#cnt").classList.toggle("slogan", !(q || F.genre));
     seenRow();
+    plusRow();
     reveal();
   }
 
@@ -740,7 +832,7 @@ header.top.scrolled{box-shadow:0 8px 30px rgba(0,0,0,.45);background:rgba(7,6,26
   function bump(el) { if (!el || RM) return; el.classList.remove("bump"); void el.offsetWidth; el.classList.add("bump"); }
   function flyToCart(btn) {
     if (RM || !btn) return;
-    const src = btn.closest(".card, .gp")?.querySelector(".cover img, .gcover img");
+    const src = btn.closest(".card, .gp, .plus")?.querySelector(".cover img, .gcover img, .plus-h img");
     const bar = $("#cartbar"), dst = !bar.hidden ? bar : $("#topCart");
     if (!src || !dst) { bump(dst); return; }
     const a = src.getBoundingClientRect(), b = dst.getBoundingClientRect();
@@ -881,7 +973,7 @@ header.top.scrolled{box-shadow:0 8px 30px rgba(0,0,0,.45);background:rgba(7,6,26
         <span>متشتريش حاجة ومتضيفش أي كارت على الحساب.</span>
         <span><i>Secondary:</i> متعملش الحساب Primary على جهازك، لأن ده بيبوّظ اللعبة على زبون تاني شاريها Primary.</span>
         <span><i>Primary:</i> متعملش الحساب Primary على أي جهاز غير جهازك.</span>
-        <small>طول ما إنت ملتزم بالشروط دي اللعبة بتاعتك، ولو حصلت أي مشكلة في الحساب بنحلهالك.</small>
+        <small>طول ما إنت ملتزم بالشروط دي: عندك ضمان سنة على الأكونت ضد الباند وأي مشكلة، وضمان مدى الحياة على الدعم الفني، يعني لو الأكونت خرج منك بنرجّعهولك في ثواني.</small>
       </div>
       <button class="close" id="closeBtn" type="button">تمام، فهمت</button>`;
   }
@@ -974,11 +1066,12 @@ header.top.scrolled{box-shadow:0 8px 30px rgba(0,0,0,.45);background:rgba(7,6,26
   document.addEventListener("click", (e) => {
     const t = e.target;
     const fv = t.closest("[data-fav]"); if (fv) { toggleFav(fv.dataset.fav, fv); return; }
+    const pm = t.closest("[data-plm]"); if (pm) { const [tier, n] = pm.dataset.plm.split(":"); PLM[tier] = Number(n); plusRow(); return; }
     if (t.closest("[data-guide]")) { openGuide(true); return; }
     const gq = t.closest("[data-gq]");
     if (gq) { if (gq.dataset.gq === "reset") GA = []; else GA.push(gq.dataset.gq === "1"); openGuide(false); return; }
     const ge = t.closest("[data-genre]");
-    if (ge) { F.genre = ge.dataset.genre; buildGenres(); render(); return; }
+    if (ge) { F.genre = ge.dataset.genre; buildGenres(); render(); if (F.genre === "+plus") setTimeout(() => $("#plus").scrollIntoView({ behavior: "smooth", block: "start" }), 60); return; }
     const zm = t.closest("[data-zoom]"); if (zm) { window.open(zm.dataset.zoom, "_blank", "noopener"); return; }
     if (t.closest("[data-gclose]")) { closePage(); return; }
     if (t.closest("[data-share]")) { try { navigator.clipboard.writeText(location.href); toast("اتنسخ لينك اللعبة 🔗"); } catch { toast(location.href); } return; }
