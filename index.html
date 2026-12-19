@@ -229,7 +229,7 @@ header.top.scrolled{box-shadow:0 8px 30px rgba(0,0,0,.45);background:rgba(7,6,26
 .chip.on{box-shadow:0 4px 18px rgba(79,107,255,.45)}
 
 /* cards: appear on scroll, lift + glow + image zoom on hover */
-.card{opacity:0;transform:translateY(22px);transition:opacity .45s ease,transform .45s cubic-bezier(.2,.8,.2,1),border-color .2s,box-shadow .25s;will-change:transform}
+.card{opacity:0;transform:translateY(22px);transition:opacity .45s ease,transform .45s cubic-bezier(.2,.8,.2,1),border-color .2s,box-shadow .25s}
 .card.vis{opacity:1;transform:none}
 .card.vis:hover{transform:translateY(-6px);border-color:var(--pink);box-shadow:0 14px 34px rgba(255,95,174,.22),0 0 0 1px rgba(255,95,174,.35)}
 .cover img{transition:transform .45s cubic-bezier(.2,.8,.2,1)}
@@ -284,6 +284,8 @@ header.top.scrolled{box-shadow:0 8px 30px rgba(0,0,0,.45);background:rgba(7,6,26
 /* hero spotlight: HEXA hexagons + retro arcade screen */
 .hs{position:relative;margin:18px 0 6px;border-radius:28px;overflow:hidden;background:#05041a;box-shadow:0 0 0 2px var(--line),0 24px 70px rgba(79,107,255,.25)}
 .hs[hidden]{display:none}
+.hs-load{display:grid;place-items:center;background:linear-gradient(90deg,#0b0926 25%,#17123d 50%,#0b0926 75%);background-size:200% 100%;animation:sk 1.2s linear infinite}
+.hs-load img{width:110px;height:110px;border-radius:26px;opacity:.85;animation:float 2.4s ease-in-out infinite;box-shadow:0 0 40px rgba(79,107,255,.45)}
 .hs-v{position:relative;height:clamp(380px,46vw,500px)}
 .hs-s{position:absolute;inset:0;visibility:hidden;clip-path:circle(0% at 30% 50%);transition:clip-path .95s cubic-bezier(.7,0,.2,1),visibility 0s .95s}
 .hs-s.on{visibility:visible;clip-path:circle(150% at 30% 50%);transition:clip-path .95s cubic-bezier(.7,0,.2,1),visibility 0s;z-index:1}
@@ -470,13 +472,66 @@ header.top.scrolled{box-shadow:0 8px 30px rgba(0,0,0,.45);background:rgba(7,6,26
 .wc p{margin:0;font-size:13.5px;color:#d9d3ff;line-height:1.7}
 .wc small{display:block;margin-top:8px;color:var(--muted);font-size:12px}
 .warr .qlink{margin-top:10px;display:inline-block}
+
+.more{grid-column:1/-1;display:flex;justify-content:center;gap:8px;padding:18px}
+.more span{width:10px;height:10px;border-radius:50%;background:var(--lav);animation:blink 1s steps(2) infinite}
+.more span:nth-child(2){animation-delay:.2s}.more span:nth-child(3){animation-delay:.4s}
+@media (max-width:760px),(hover:none){
+  .orbs{display:none}
+  header.top{backdrop-filter:none;-webkit-backdrop-filter:none;background:#0a0822}
+  .gp .top{backdrop-filter:none;background:#0a0822}
+  .fav{backdrop-filter:none}
+  .hs-art .ring{animation:none}
+  .hs-art .ring2{filter:none;opacity:.2}
+  .tag.sale{animation:none}
+  .card{transition:opacity .35s ease,transform .35s ease}
+  .card::before{display:none}
+  .plus-h img,.hs-load img{animation:none}
+}
+
+/* search bar v2 */
+.search input{background:linear-gradient(#120e30,#120e30) padding-box,linear-gradient(90deg,rgba(255,200,61,.55),rgba(255,95,174,.55),rgba(79,107,255,.55)) border-box;border:1.5px solid transparent;border-radius:999px;padding:12px 54px 12px 42px;font-size:15px;color:var(--text);transition:box-shadow .25s,background .25s}
+.search input::placeholder{color:#8f87c4;transition:opacity .3s}
+.search input.swap::placeholder{opacity:0}
+.search input:focus{background:linear-gradient(#16113a,#16113a) padding-box,linear-gradient(90deg,var(--gold),var(--pink),var(--blue)) border-box;box-shadow:0 0 0 4px rgba(255,95,174,.14),0 10px 30px -8px rgba(79,107,255,.55)}
+.search input::-webkit-search-cancel-button{display:none}
+.search svg{right:6px;width:36px;height:36px;padding:8px;border-radius:50%;background:linear-gradient(135deg,var(--gold),#ff9f1c);color:#241500;stroke-width:2.6;box-shadow:0 3px 10px rgba(255,200,61,.35);pointer-events:none;transition:transform .3s}
+.search:focus-within svg{transform:translateY(-50%) rotate(-12deg) scale(1.05)}
+.sx{position:absolute;left:10px;top:50%;transform:translateY(-50%);width:26px;height:26px;border-radius:50%;border:0;background:rgba(255,255,255,.1);color:var(--text);font-size:12px;cursor:pointer;display:grid;place-items:center}
+.sx[hidden]{display:none}
+.sx:hover{background:var(--pink);color:#2a0016}
+
+/* game page order bar v2: solid, shows what you picked, nothing hides behind it */
+.gcta{background:rgba(10,8,34,.97);border-top:1px solid var(--line);padding:10px 16px calc(10px + env(safe-area-inset-bottom));align-items:center;box-shadow:0 -10px 30px rgba(0,0,0,.45)}
+.gcta .in{max-width:620px;width:100%;display:flex;align-items:center;gap:12px}
+.gsum{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.35}
+.gsum small{color:var(--muted);font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gsum b{color:var(--gold2);font-size:17px}
+.gsum.none b{color:var(--lav);font-size:14px}
+.gcta .cartbtn{width:auto;flex:none;padding:12px 22px;box-shadow:0 4px 0 #8a5a00}
+.gcta .cartbtn.off{filter:grayscale(.6);opacity:.55;box-shadow:none}
+.gp:not([hidden]) ~ .toast{bottom:calc(84px + env(safe-area-inset-bottom))}
+
+/* cart bar v2: one clean line, same width on every phone */
+.cartbar{left:12px;right:12px;margin:0 auto;transform:none;width:auto;max-width:480px;gap:12px;padding:8px 8px 8px 8px;border-radius:20px;justify-content:space-between;white-space:nowrap;text-align:start;box-shadow:0 10px 30px rgba(0,0,0,.55),0 0 0 3px rgba(255,200,61,.22)}
+.cartbar .cb{position:relative;flex:none;width:44px;height:44px;border-radius:14px;background:#241500;display:grid;place-items:center;font-size:20px}
+.cartbar .cb b{position:absolute;top:-6px;inset-inline-end:-6px;min-width:22px;height:22px;padding:0 6px;margin:0;border-radius:11px;background:var(--pink);color:#fff;font-size:12px;line-height:22px;text-align:center;box-shadow:0 0 0 2px var(--gold)}
+.cartbar .ctt{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.25}
+.cartbar .ctt small{font-size:12px;font-weight:700;opacity:.75}
+.cartbar .ctt b{font-size:18px;font-weight:900}
+.cartbar .cgo{flex:none;font-size:15px;opacity:1;background:#241500;color:var(--gold);padding:11px 18px;border-radius:14px;transition:transform .2s}
+.cartbar:hover{transform:translateY(-3px)}
+.cartbar:hover .cgo{transform:translateX(-4px)}
+@keyframes barIn{from{transform:translateY(130%)}}
+@keyframes barBump{40%{transform:scale(1.05)}}
 </style>
 </head>
 <body>
 <div class="orbs" aria-hidden="true"><i></i><i></i><i></i></div><header class="top"><div class="wrap bar">
   <a class="brand" href="#"><img src="assets/logo.png" alt="HEXA STORE" /><div><b id="siteName">HEXA <i>STORE</i></b><small id="tagline">Your Gaming World</small></div></a>
   <label class="search">
-    <input id="q" type="search" placeholder="دوّر على لعبة… (Elden Ring)" autocomplete="off" />
+    <input id="q" type="search" placeholder="دوّر على لعبة… GTA VI" autocomplete="off" enterkeyhint="search" />
+    <button class="sx" id="sx" type="button" aria-label="امسح" hidden>✕</button>
     <div class="sugg" id="sugg" hidden></div>
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
   </label>
@@ -484,8 +539,8 @@ header.top.scrolled{box-shadow:0 8px 30px rgba(0,0,0,.45);background:rgba(7,6,26
 </div></header>
 
 <main class="wrap">
-  <section class="hs" id="hs" hidden aria-roledescription="carousel"></section>
-  <section class="hero" id="heroSec">
+  <section class="hs" id="hs" aria-roledescription="carousel"><div class="hs-v hs-load"><img src="assets/logo.png" alt="" /></div></section>
+  <section class="hero compact" id="heroSec">
     <img class="heroLogo" src="assets/logo.png" alt="HEXA STORE" />
     <h1>ألعاب <span>بلايستيشن</span> بأحسن سعر</h1>
     <p>اختار لعبتك، شوف سعرها، وكلمنا على ماسنجر أو واتساب وتستلمها فورًا.</p>  </section>
@@ -517,7 +572,7 @@ header.top.scrolled{box-shadow:0 8px 30px rgba(0,0,0,.45);background:rgba(7,6,26
 
 <footer>© <span id="yr"></span> <b id="foot">HEXA STORE</b> · الأسعار بالجنيه المصري، وسعر الدولار هو السعر الحالي في متجر بلايستيشن الأمريكي.<div id="flinks" style="margin-top:8px"></div></footer>
 
-<button class="cartbar" id="cartbar" type="button" hidden><span class="cb">🛒 <b id="cartN">0</b></span><span class="ctt">اتمّ الطلب · <b id="cartTotal"></b></span><span class="cgo">كمّل ←</span></button>
+<button class="cartbar" id="cartbar" type="button" hidden><span class="cb">🛒<b id="cartN">0</b></span><span class="ctt"><small id="cartLbl">في السلة</small><b id="cartTotal"></b></span><span class="cgo">اطلب ←</span></button>
 <div class="gp" id="gp" hidden></div>
 <div class="ov" id="ov"><div class="sheet" id="sheet"></div></div>
 <div class="toast" id="toast"></div>
@@ -555,7 +610,7 @@ header.top.scrolled{box-shadow:0 8px 30px rgba(0,0,0,.45);background:rgba(7,6,26
       buildHero();
       if (first) { const m = location.hash.match(/^#g=(.+)$/); if (m) { const i = ALL.findIndex((g) => g.id === decodeURIComponent(m[1])); if (i >= 0) openPage(i, false); } }
       buildGenres(); render(); stamp();
-    } catch (e) { if (first) $("#grid").innerHTML = '<div class="empty">مقدرناش نحمّل الألعاب دلوقتي. جرّب تحدّث الصفحة.</div>'; }
+    } catch (e) { if (first && !HS.items.length) { $("#hs").hidden = true; $("#heroSec").classList.remove("compact"); } if (first) $("#grid").innerHTML = '<div class="empty">مقدرناش نحمّل الألعاب دلوقتي. جرّب تحدّث الصفحة.</div>'; }
   }
   function stamp() {
     if (!UPDATED || !$("#upd")) return;
@@ -637,7 +692,7 @@ header.top.scrolled{box-shadow:0 8px 30px rgba(0,0,0,.45);background:rgba(7,6,26
   function img(g) {
     if (!g.cover) return `<div class="ph2"><em>HEXA</em><b>${esc(g.name)}</b></div>`;
     const u = g.cover + (g.cover.includes("?") ? "&" : "?") + "w=520";
-    return `<span class="bg" style="background-image:url('${esc(u)}')"></span><img src="${esc(u)}" alt="${esc(g.name)}" loading="lazy" decoding="async" onerror="this.remove()" />`;
+    return `<span class="bg" data-bg="${esc(u)}"></span><img src="${esc(u)}" alt="${esc(g.name)}" loading="lazy" decoding="async" onerror="this.remove()" />`;
   }
   // ---- "وفّر X%": our price vs. the official PlayStation Store price converted to EGP
   let DOLLAR = 50;
@@ -727,13 +782,34 @@ header.top.scrolled{box-shadow:0 8px 30px rgba(0,0,0,.45);background:rgba(7,6,26
       </div>
     </article>`;
   }
+  // ---- the grid is drawn a page at a time: 574 cards at once made phones slow
+  const PAGE = 36, PG = { key: null, n: PAGE, list: [] };
+  let IDX = new Map();
+  const cardsHTML = (a, b) => PG.list.slice(a, b).map((g) => card(g, IDX.get(g))).join("");
+  const moreHTML = () => PG.n < PG.list.length ? '<div class="more" id="more"><span></span><span></span><span></span></div>' : "";
+  const MO = "IntersectionObserver" in window ? new IntersectionObserver((ents) => { if (ents.some((e) => e.isIntersecting)) showMore(); }, { rootMargin: "900px 0px" }) : null;
+  function watchMore() { const m = $("#more"); if (!m) return; if (MO) { MO.disconnect(); MO.observe(m); } else { PG.n = PG.list.length; render(); } }
+  function showMore() {
+    const m = $("#more"); if (!m) return;
+    const a = PG.n; PG.n = Math.min(PG.list.length, PG.n + PAGE);
+    m.insertAdjacentHTML("beforebegin", cardsHTML(a, PG.n));
+    if (PG.n >= PG.list.length) { MO && MO.disconnect(); m.remove(); }
+    else if (MO) { MO.disconnect(); MO.observe(m); } // re-check right away, in case the loader is still in view
+    reveal();
+  }
+  { let last = 0; addEventListener("scroll", () => { const now = Date.now(); if (now - last < 120) return; last = now; const m = $("#more"); if (m && m.getBoundingClientRect().top < innerHeight + 900) showMore(); }, { passive: true }); }
   function render() {
+    IDX = new Map(ALL.map((g, i) => [g, i]));
     const r = view();
     const q = norm(F.q), exact = q && r.some((g) => norm(g.name).includes(q));
     const hint = q && r.length && !exact ? `<div class="hint">مفيش لعبة بالاسم ده بالظبط. دي أقرب نتايج لـ "${esc(F.q)}":</div>` : "";
     const plusMode = F.genre === "+plus" && !q;
     $("#grid").hidden = plusMode; $("#cnt").parentElement.hidden = plusMode;
-    $("#grid").innerHTML = r.length ? hint + r.map((g) => card(g, ALL.indexOf(g))).join("") : '<div class="empty">مفيش لعبة بالاسم ده. جرّب كلمة تانية، أو كلمنا ونوفّرهالك.</div>';
+    const key = [F.q, F.genre, F.sort].join("|");
+    if (key !== PG.key) { PG.key = key; PG.n = PAGE; }
+    PG.list = r;
+    $("#grid").innerHTML = r.length ? hint + cardsHTML(0, PG.n) + moreHTML() : '<div class="empty">مفيش لعبة بالاسم ده. جرّب كلمة تانية، أو كلمنا ونوفّرهالك.</div>';
+    watchMore();
     // no search/filter → the store's slogan; while searching or filtering → how many games matched
     $("#cnt").textContent = q || F.genre ? r.length + " لعبة" : (CFG.slogan || "أكبر مكتبة ألعاب بأرخص سعر وأفضل خدمة");
     $("#cnt").classList.toggle("slogan", !(q || F.genre));
@@ -758,7 +834,7 @@ header.top.scrolled{box-shadow:0 8px 30px rgba(0,0,0,.45);background:rgba(7,6,26
     HS.items = items;
     const slides = items.map((h, n) => {
       const g = h.g, shot = h.bg || (g.shots || [])[Number(h.shot) || 0] || (g.shots || [])[0];
-      const bg = shot ? (h.bg ? shot : withW(shot, 1920)) : (g.cover ? withW(g.cover, 1000) : "");
+      const bg = shot ? (h.bg ? shot : withW(shot, innerWidth < 760 ? 1000 : 1920)) : (g.cover ? withW(g.cover, 1000) : "");
       const mp = minPrice(g), sale = g.usd && g.usd.pct > 0;
       return `<div class="hs-s" data-n="${n}">
         <div class="hs-bg" style="${bg ? `background-image:url('${esc(bg)}')` : ""}"></div>
@@ -815,11 +891,12 @@ header.top.scrolled{box-shadow:0 8px 30px rgba(0,0,0,.45);background:rgba(7,6,26
   const RM = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const IO = "IntersectionObserver" in window && !RM ? new IntersectionObserver((ents) => {
     let n = 0;
-    ents.forEach((en) => { if (en.isIntersecting) { const el = en.target; el.style.transitionDelay = Math.min(n++ * 45, 360) + "ms"; el.classList.add("vis"); IO.unobserve(el); setTimeout(() => (el.style.transitionDelay = ""), 900); } });
+    ents.forEach((en) => { if (en.isIntersecting) { const el = en.target; el.style.transitionDelay = Math.min(n++ * 45, 360) + "ms"; el.classList.add("vis"); IO.unobserve(el); lazyBg(el); setTimeout(() => (el.style.transitionDelay = ""), 900); } });
   }, { rootMargin: "0px 0px -40px 0px" }) : null;
+  function lazyBg(el) { el.querySelectorAll(".bg[data-bg]").forEach((b) => { b.style.backgroundImage = `url('${b.dataset.bg}')`; b.removeAttribute("data-bg"); }); }
   function reveal() {
     const cards = document.querySelectorAll("#grid .card:not(.vis)");
-    if (!IO) { cards.forEach((c) => c.classList.add("vis")); return; }
+    if (!IO) { cards.forEach((c) => { c.classList.add("vis"); lazyBg(c); }); return; }
     cards.forEach((c) => IO.observe(c));
   }
   function ripple(btn, e) {
@@ -893,6 +970,7 @@ header.top.scrolled{box-shadow:0 8px 30px rgba(0,0,0,.45);background:rgba(7,6,26
     bar.hidden = !n;
     $("#cartN").textContent = n;
     $("#cartTotal").textContent = fmt(cartTotal()) + " " + CFG.currency;
+    $("#cartLbl").textContent = n === 1 ? "حاجة واحدة في السلة" : n === 2 ? "حاجتين في السلة" : `${n} حاجات في السلة`;
     $("#topCart b").textContent = n || "";
     $("#topCart b").hidden = !n;
   }
@@ -903,7 +981,7 @@ header.top.scrolled{box-shadow:0 8px 30px rgba(0,0,0,.45);background:rgba(7,6,26
     saveCart();
     const added = inCart(g.id, k);
     if (btn) { btn.classList.toggle("in", added); }
-    updateBar();
+    updateBar(); updSum();
     if (added) flyToCart(btn);
     if ($("#ov").classList.contains("on")) openCart();
   }
@@ -1037,7 +1115,17 @@ header.top.scrolled{box-shadow:0 8px 30px rgba(0,0,0,.45);background:rgba(7,6,26
           ${sim ? `<div class="sec2"><h2>ألعاب شبه دي</h2><div class="sim">${sim}</div></div>` : ""}
         </div>
       </div>
-      <div class="gcta"><button class="cartbtn" data-gorder="1">🛒 اطلب دلوقتي</button></div>`;
+      <div class="gcta"><div class="in"><div class="gsum" id="gsum"></div><button class="cartbtn" data-gorder="1">🛒 اطلب دلوقتي</button></div></div>`;
+    updSum();
+  }
+  function updSum() {
+    const box = $("#gsum"), g = ALL[OPEN_I]; if (!box || !g) return;
+    const picked = SLOTS.filter(([k]) => inCart(g.id, k));
+    box.className = "gsum" + (picked.length ? "" : " none");
+    box.innerHTML = picked.length
+      ? `<small>${picked.map(([, l]) => esc(l)).join(" + ")}</small><b>${fmt(picked.reduce((a, [k]) => a + (g.prices[k] || 0), 0))} ${esc(CFG.currency)}</b>`
+      : `<small>لسه مختارتش</small><b>اختار نسختك من فوق 👆</b>`;
+    const btn = box.parentElement.querySelector(".cartbtn"); if (btn) btn.classList.toggle("off", !picked.length);
   }
   function openPage(i, push) {
     if (OPEN_I < 0) SCROLL_Y = window.scrollY;
@@ -1100,8 +1188,19 @@ header.top.scrolled{box-shadow:0 8px 30px rgba(0,0,0,.45);background:rgba(7,6,26
     box.innerHTML = SG.map((g, i) => `<div class="sg${i === SI ? " on" : ""}" data-sg="${i}">${sgThumb(g)}<b>${esc(g.name)}</b><small>من ${fmt(minPrice(g))} ${esc(CFG.currency)}</small></div>`).join("");
     box.hidden = false;
   }
-  function pickSugg(i) { const g = SG[i]; if (!g) return; $("#q").value = g.name; F.q = g.name; SG = []; SI = -1; drawSugg(); render(); window.scrollTo({ top: $("#grid").offsetTop - 140, behavior: "smooth" }); }
+  function pickSugg(i) { const g = SG[i]; if (!g) return; $("#q").value = g.name; $("#sx").hidden = false; F.q = g.name; SG = []; SI = -1; drawSugg(); render(); window.scrollTo({ top: $("#grid").offsetTop - 140, behavior: "smooth" }); }
+  $("#sx").addEventListener("click", () => { const q = $("#q"); q.value = ""; F.q = ""; SG = []; drawSugg(); $("#sx").hidden = true; render(); q.focus(); });
+  { // the placeholder walks through a few headline games
+    let n = 0;
+    setInterval(() => {
+      const q = $("#q"); if (!q || q.value || document.activeElement === q || document.hidden) return;
+      const names = ["GTA VI", "Elden Ring", "FC 27", ...(CFG.hero || []).map((h) => h.title || h.name)].filter((v, i, a) => v && a.indexOf(v) === i);
+      q.classList.add("swap");
+      setTimeout(() => { q.placeholder = "دوّر على لعبة… " + names[++n % names.length]; q.classList.remove("swap"); }, 300);
+    }, 2800);
+  }
   $("#q").addEventListener("input", (e) => {
+    $("#sx").hidden = !e.target.value;
     F.q = e.target.value; render();
     SG = F.q.trim().length >= 2 ? search(F.q, 6) : []; SI = -1; drawSugg();
   });
