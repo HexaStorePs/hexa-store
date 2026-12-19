@@ -3,19 +3,22 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<title>Hexa Store Website | هيكسا ستور</title>
-<meta name="description" content="HEXA STORE: ألعاب بلايستيشن PS5 و PS4 بأحسن الأسعار. اختار لعبتك واطلبها على ماسنجر أو واتساب." />
+<title>HEXA STORE | ألعاب بلايستيشن بأرخص سعر</title>
+<meta name="description" content="HEXA STORE: أكبر مكتبة ألعاب بلايستيشن PS5 وPS4 واشتراكات PS Plus بأرخص سعر وأفضل خدمة، وضمان سنة على كل الأكونتات. اختار لعبتك واطلبها على ماسنجر أو واتساب." />
 <link rel="canonical" href="https://hexastoreps.github.io/hexa-store/" />
 <meta property="og:type" content="website" />
-<meta property="og:site_name" content="Hexa Store" />
-<meta property="og:title" content="Hexa Store Website" />
-<meta property="og:description" content="ألعاب بلايستيشن PS5 و PS4 بأحسن الأسعار. اختار لعبتك واطلبها على ماسنجر أو واتساب." />
+<meta property="og:site_name" content="HEXA STORE" />
+<meta property="og:title" content="HEXA STORE | أكبر مكتبة ألعاب بلايستيشن بأرخص سعر" />
+<meta property="og:description" content="ألعاب PS5 وPS4 واشتراكات PS Plus، تستلمها فورًا وعليها ضمان سنة. اطلب على ماسنجر أو واتساب." />
 <meta property="og:url" content="https://hexastoreps.github.io/hexa-store/" />
-<meta property="og:image" content="https://hexastoreps.github.io/hexa-store/assets/logo.png" />
+<meta property="og:image" content="https://hexastoreps.github.io/hexa-store/assets/og.jpg" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="HEXA STORE" />
 <meta property="og:locale" content="ar_EG" />
-<meta name="twitter:card" content="summary" />
-<meta name="twitter:title" content="Hexa Store Website" />
-<meta name="twitter:image" content="https://hexastoreps.github.io/hexa-store/assets/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="HEXA STORE | أكبر مكتبة ألعاب بلايستيشن بأرخص سعر" />
+<meta name="twitter:image" content="https://hexastoreps.github.io/hexa-store/assets/og.jpg" />
 <meta name="theme-color" content="#07061a" />
 <link rel="icon" href="assets/favicon.png" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -360,6 +363,27 @@ header.top.scrolled{box-shadow:0 8px 30px rgba(0,0,0,.45);background:rgba(7,6,26
   .hs-t.on:nth-child(even){transform:translateY(10px) scale(1.15)}
   .hs-bar{bottom:8px;right:50%;transform:translateX(50%);width:140px;height:8px;display:none}
 }
+/* phones: keep text, price and button above the small game hexes, whatever the screen width */
+@media(max-width:700px){
+  .hs-v{height:auto;min-height:0;display:grid}
+  .hs-s{position:relative;grid-area:1/1;inset:auto}
+  .hs-in{height:auto;padding:20px 16px 104px}
+  .hs-row{flex-wrap:nowrap;gap:10px;margin-top:14px}
+  .hs-txt p{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+}
+@media(max-width:380px){
+  .hs-art{width:124px}
+  .hs-txt h2{font-size:30px}
+  .hs-coin{padding:8px 12px}
+  .hs-coin b{font-size:18px}
+  .hs-go{padding:11px 13px;font-size:14px}
+  .hs-t{width:40px;height:46px}
+  .brand img{width:38px;height:38px}
+  .brand b{font-size:11px}
+  .bar{gap:8px}
+  .contactBtn{padding:9px 12px}
+}
+@media(max-width:700px){.hs-coin,.hs-go,.hs-coin b{white-space:nowrap}}
 
 .chip.hot{border-color:var(--gold);color:var(--gold);font-weight:800}
 .chip.hot.on{background:linear-gradient(135deg,var(--gold),#ff9f1c);color:#241500;border-color:transparent;box-shadow:0 4px 18px rgba(255,200,61,.45)}
@@ -606,8 +630,10 @@ header.top.scrolled{box-shadow:0 8px 30px rgba(0,0,0,.45);background:rgba(7,6,26
         if (c.instagram && !/YOUR_/i.test(c.instagram)) a.push(`<a href="${esc(c.instagram.replace("ig.me/m/", "instagram.com/"))}" target="_blank" rel="noopener" style="color:var(--lav)">انستجرام</a>`);
         $("#flinks").innerHTML = a.join(" · "); }
       ALL = data.games || []; UPDATED = data.updatedAt; syncCart();
+      const GFIX = { simulator: "محاكاة", simulation: "محاكاة" }; // English genre names that slipped through → the Arabic chip
+      ALL.forEach((g) => { if (g.genres) g.genres = [...new Set(g.genres.map((x) => GFIX[String(x).toLowerCase()] || x))]; });
       DOLLAR = Number(data.dollar) || Number(CFG.fallbackDollar) || 50;
-      buildHero();
+      buildHero(); statsInit();
       if (first) { const m = location.hash.match(/^#g=(.+)$/); if (m) { const i = ALL.findIndex((g) => g.id === decodeURIComponent(m[1])); if (i >= 0) openPage(i, false); } }
       buildGenres(); render(); stamp();
     } catch (e) { if (first && !HS.items.length) { $("#hs").hidden = true; $("#heroSec").classList.remove("compact"); } if (first) $("#grid").innerHTML = '<div class="empty">مقدرناش نحمّل الألعاب دلوقتي. جرّب تحدّث الصفحة.</div>'; }
@@ -722,6 +748,22 @@ header.top.scrolled{box-shadow:0 8px 30px rgba(0,0,0,.45);background:rgba(7,6,26
     buildGenres();
     if (F.genre === "♥") render();
   }
+  // ---- visitor stats (GoatCounter: free, no cookies). Off until site.config.json → "goatcounter" has your code.
+  let GC_ON = false;
+  function statsInit() {
+    const code = String(CFG.goatcounter || "").trim();
+    if (GC_ON || !code || !/^[a-z0-9-]+$/i.test(code) || /localhost|127\.0\.0\.1/.test(location.hostname)) return;
+    GC_ON = true;
+    const sc = document.createElement("script");
+    sc.async = true; sc.src = "https://gc.zgo.at/count.js";
+    sc.dataset.goatcounter = `https://${code}.goatcounter.com/count`;
+    document.head.appendChild(sc);
+  }
+  function stat(path, title) {
+    if (!GC_ON) return;
+    const send = () => window.goatcounter && window.goatcounter.count && window.goatcounter.count({ path, title, event: true });
+    if (window.goatcounter && window.goatcounter.count) send(); else setTimeout(send, 1500);
+  }
   function markSeen(g) {
     SEEN = [g.id, ...SEEN.filter((x) => x !== g.id)].slice(0, 12);
     writeSet(SK, SEEN);
@@ -770,7 +812,7 @@ header.top.scrolled{box-shadow:0 8px 30px rgba(0,0,0,.45);background:rgba(7,6,26
     return `<article class="card${feat ? " feat" : ""}">
       <div class="cover" data-open="${i}">${img(g)}
         ${heart(g)}
-        ${feat ? '<span class="tag feat">⭐ مميزة</span>' : ""}
+        ${feat ? '<span class="tag feat">🔥 الأكتر طلبًا</span>' : ""}
         ${u && u.pct > 0 ? `<span class="tag sale">🔥 -${u.pct}%</span>` : ""}
         <span class="plat">${platsOf(g).map((p) => `<span>${p}</span>`).join("")}</span>
       </div>
@@ -1065,6 +1107,7 @@ header.top.scrolled{box-shadow:0 8px 30px rgba(0,0,0,.45);background:rgba(7,6,26
   function toast(t) { const el = $("#toast"); el.textContent = t; el.classList.add("on"); clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove("on"), 3200); }
   async function go(kind) {
     const c = CFG.contacts || {};
+    if (kind !== "copy") CART.forEach((it) => stat("order/" + it.name + " · " + it.label, it.name));
     const txt = cartText();
     if (kind === "copy") { try { await navigator.clipboard.writeText(txt); toast("اتنسخت الرسالة 👌"); } catch { toast("مقدرناش ننسخ، انسخها من الصندوق"); } return; }
     if (kind === "wa") {
@@ -1086,7 +1129,7 @@ header.top.scrolled{box-shadow:0 8px 30px rgba(0,0,0,.45);background:rgba(7,6,26
   const gcover = (g, w) => g.cover ? `<span class="bg" style="background-image:url('${esc(g.cover + (g.cover.includes("?") ? "&" : "?") + "w=" + w)}')"></span><img src="${esc(g.cover + (g.cover.includes("?") ? "&" : "?") + "w=" + w)}" alt="${esc(g.name)}" onerror="this.remove()" />` : `<div class="ph2"><em>HEXA</em><b>${esc(g.name)}</b></div>`;
   function similar(g, i) {
     const gs = new Set(g.genres || []);
-    return ALL.map((x, j) => ({ x, j, s: j === i || x.subscription ? -1 : (x.genres || []).filter((t) => gs.has(t)).length * 10 + (x.cover ? 3 : 0) + (anyAvail(x) ? 1 : 0) }))
+    return ALL.map((x, j) => ({ x, j, s: j === i || x.subscription || !x.cover ? -1 : (x.genres || []).filter((t) => gs.has(t)).length * 10 + (x.cover ? 3 : 0) + (anyAvail(x) ? 1 : 0) }))
       .filter((r) => r.s > 3).sort((a, b) => b.s - a.s).slice(0, 8);
   }
   function renderPage(i) {
@@ -1127,20 +1170,29 @@ header.top.scrolled{box-shadow:0 8px 30px rgba(0,0,0,.45);background:rgba(7,6,26
       : `<small>لسه مختارتش</small><b>اختار نسختك من فوق 👆</b>`;
     const btn = box.parentElement.querySelector(".cartbtn"); if (btn) btn.classList.toggle("off", !picked.length);
   }
+  // ---- share: the g/<id>.html page carries the game's own preview (cover, price) for Facebook / WhatsApp
+  async function shareGame(g) {
+    if (!g) return;
+    let url = new URL("g/" + encodeURIComponent(g.id) + ".html", location.href.split("#")[0]).href;
+    try { const r = await fetch(url, { method: "HEAD", cache: "no-store" }); if (!r.ok) throw 0; } catch { url = location.href; }
+    if (navigator.share && matchMedia("(pointer:coarse)").matches) { try { await navigator.share({ title: g.name + " | HEXA STORE", url }); return; } catch (e) { if (e && e.name === "AbortError") return; } }
+    try { await navigator.clipboard.writeText(url); toast("اتنسخ لينك اللعبة 🔗 ابعته لصاحبك"); } catch { toast(url); }
+  }
   function openPage(i, push) {
     if (OPEN_I < 0) SCROLL_Y = window.scrollY;
     renderPage(i);
     markSeen(ALL[i]);
+    stat("game/" + ALL[i].name, ALL[i].name);
     $("#gp").hidden = false; $("#gp").scrollTop = 0;
     document.body.style.overflow = "hidden";
-    document.title = ALL[i].name + " | Hexa Store";
+    document.title = ALL[i].name + " | HEXA STORE";
     if (push !== false) history.pushState({ g: ALL[i].id }, "", "#g=" + encodeURIComponent(ALL[i].id));
   }
   function closePage(fromPop) {
     if (OPEN_I < 0) return;
     $("#gp").hidden = true; OPEN_I = -1;
     document.body.style.overflow = "";
-    document.title = "Hexa Store Website | هيكسا ستور";
+    document.title = "HEXA STORE | ألعاب بلايستيشن بأرخص سعر";
     if (!fromPop && location.hash.startsWith("#g=")) history.back();
     render(); window.scrollTo(0, SCROLL_Y);
   }
@@ -1162,7 +1214,7 @@ header.top.scrolled{box-shadow:0 8px 30px rgba(0,0,0,.45);background:rgba(7,6,26
     if (ge) { F.genre = ge.dataset.genre; buildGenres(); render(); if (F.genre === "+plus") setTimeout(() => $("#plus").scrollIntoView({ behavior: "smooth", block: "start" }), 60); return; }
     const zm = t.closest("[data-zoom]"); if (zm) { window.open(zm.dataset.zoom, "_blank", "noopener"); return; }
     if (t.closest("[data-gclose]")) { closePage(); return; }
-    if (t.closest("[data-share]")) { try { navigator.clipboard.writeText(location.href); toast("اتنسخ لينك اللعبة 🔗"); } catch { toast(location.href); } return; }
+    if (t.closest("[data-share]")) { shareGame(ALL[OPEN_I]); return; }
     if (t.closest("[data-gorder]")) {
       const g = ALL[OPEN_I];
       if (g && !SLOTS.some(([k]) => inCart(g.id, k))) { toast("اختار النسخة الأول (PS5 أو PS4 أو Secondary) 👆"); return; }

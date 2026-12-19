@@ -170,7 +170,7 @@ function coverOf(x) {
 }
 const AR_GENRES = [
   [/role playing|rpg/i, "آر بي جي"], [/action/i, "أكشن"], [/adventure/i, "مغامرة"], [/shooter/i, "تصويب"], [/fight/i, "قتال"],
-  [/racing|driving/i, "سباقات"], [/sport/i, "رياضة"], [/simulation/i, "محاكاة"], [/strategy/i, "استراتيجية"], [/horror/i, "رعب"],
+  [/racing|driving/i, "سباقات"], [/sport/i, "رياضة"], [/simulat/i, "محاكاة"], [/strategy/i, "استراتيجية"], [/horror/i, "رعب"],
   [/puzzle/i, "ألغاز"], [/platform/i, "منصات"], [/arcade/i, "أركيد"], [/family/i, "عائلية"], [/party/i, "حفلات"], [/music|rhythm/i, "موسيقى"],
   [/casual/i, "خفيفة"], [/educational/i, "تعليمية"], [/fitness/i, "لياقة"], [/flight/i, "طيران"], [/open world/i, "عالم مفتوح"], [/unique/i, "مميزة"],
 ];
