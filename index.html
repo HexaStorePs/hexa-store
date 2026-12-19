@@ -188,10 +188,244 @@ body{padding-bottom:84px}
 .sg small{color:var(--gold2);font-weight:800;white-space:nowrap}
 .hint{grid-column:1/-1;text-align:center;color:var(--lav);padding:4px 0 10px;font-size:14px}
 footer{border-top:1px solid var(--line);color:var(--muted);text-align:center;padding:22px 16px 40px;font-size:13px}
+
+/* ================= motion & interactivity ================= */
+/* floating glow orbs behind everything */
+.orbs{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+.orbs i{position:absolute;border-radius:50%;filter:blur(70px);opacity:.35;animation:drift 18s ease-in-out infinite alternate}
+.orbs i:nth-child(1){width:380px;height:380px;background:var(--blue);top:-80px;right:-60px}
+.orbs i:nth-child(2){width:320px;height:320px;background:var(--pink);top:40%;left:-120px;animation-duration:22s;opacity:.22}
+.orbs i:nth-child(3){width:260px;height:260px;background:var(--gold);bottom:-80px;right:20%;animation-duration:26s;opacity:.14}
+@keyframes drift{to{transform:translate(60px,80px) scale(1.15)}}
+
+/* header shrinks a bit once you scroll */
+header.top{transition:box-shadow .25s,background .25s}
+header.top.scrolled{box-shadow:0 8px 30px rgba(0,0,0,.45);background:rgba(7,6,26,.95)}
+.brand img{transition:transform .3s}
+.brand:hover img{transform:rotate(-8deg) scale(1.08)}
+.search input{transition:border-color .2s,box-shadow .2s}
+.search input:focus{box-shadow:0 0 0 4px rgba(255,200,61,.15)}
+.contactBtn{transition:transform .12s,box-shadow .12s}
+.contactBtn:hover{transform:translateY(-2px);box-shadow:0 6px 0 #8a5a00}
+.contactBtn:active{transform:translateY(3px);box-shadow:0 1px 0 #8a5a00}
+.contactBtn.bump{animation:bump .5s}
+@keyframes bump{30%{transform:scale(1.18) rotate(-4deg)}60%{transform:scale(.95)}}
+
+/* hero */
+.heroLogo{animation:float 4s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-8px)}}
+.hero h1 span{background:linear-gradient(90deg,var(--pink),var(--gold),var(--lav),var(--pink));background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 6s linear infinite}
+@keyframes shine{to{background-position:300% 0}}
+.hero>*{animation:rise .7s both}
+.hero h1{animation-delay:.08s}.hero p{animation-delay:.16s}.hero .steps{animation-delay:.24s}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}}
+.step{transition:transform .2s,border-color .2s,color .2s}
+.step:hover{transform:translateY(-3px);border-color:var(--pink);color:var(--text)}
+
+/* chips & sort */
+.chip,.sel{transition:background .2s,border-color .2s,color .2s,transform .15s}
+.chip:hover{transform:translateY(-2px);color:var(--text)}
+.chip:active{transform:scale(.94)}
+.chip.on{box-shadow:0 4px 18px rgba(79,107,255,.45)}
+
+/* cards: appear on scroll, lift + glow + image zoom on hover */
+.card{opacity:0;transform:translateY(22px);transition:opacity .45s ease,transform .45s cubic-bezier(.2,.8,.2,1),border-color .2s,box-shadow .25s;will-change:transform}
+.card.vis{opacity:1;transform:none}
+.card.vis:hover{transform:translateY(-6px);border-color:var(--pink);box-shadow:0 14px 34px rgba(255,95,174,.22),0 0 0 1px rgba(255,95,174,.35)}
+.cover img{transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+.card:hover .cover img{transform:scale(1.07)}
+.cover::after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.18) 50%,transparent 70%);transform:translateX(-120%);transition:transform .7s}
+.card:hover .cover::after{transform:translateX(120%)}
+.tag.sale{animation:hot 1.8s ease-in-out infinite}
+@keyframes hot{50%{transform:scale(1.1);box-shadow:0 0 14px rgba(255,95,174,.8)}}
+
+/* price buttons */
+.opt{position:relative;overflow:hidden;transition:transform .12s,border-color .2s,background .2s}
+.opt:hover{transform:translateX(-3px)}
+.opt:active{transform:scale(.96)}
+.opt.in{animation:pop .35s}
+@keyframes pop{40%{transform:scale(1.05)}}
+.rip{position:absolute;border-radius:50%;background:rgba(255,200,61,.45);transform:scale(0);animation:rip .55s ease-out forwards;pointer-events:none}
+@keyframes rip{to{transform:scale(4);opacity:0}}
+
+/* flying cover into the cart */
+.fly{position:fixed;z-index:95;width:60px;height:60px;border-radius:12px;object-fit:cover;pointer-events:none;box-shadow:0 8px 24px rgba(0,0,0,.5);transition:transform .7s cubic-bezier(.5,-.3,.7,1),opacity .7s}
+
+/* cart bar + toast + sheet */
+.cartbar{transition:transform .2s}
+.cartbar:not([hidden]){animation:barIn .4s cubic-bezier(.2,1.4,.4,1)}
+@keyframes barIn{from{transform:translate(-50%,120%)}}
+.cartbar:hover{transform:translateX(-50%) scale(1.04)}
+.cartbar.bump{animation:barBump .45s}
+@keyframes barBump{40%{transform:translateX(-50%) scale(1.12)}}
+.toast{transition:opacity .25s,transform .3s cubic-bezier(.2,1.4,.4,1);transform:translate(-50%,20px)}
+.toast.on{transform:translate(-50%,0)}
+.ov{animation:fade .2s}
+@keyframes fade{from{opacity:0}}
+.go{transition:transform .15s,filter .15s}
+.go:hover{transform:translateY(-2px);filter:brightness(1.1)}
+.go:active{transform:scale(.97)}
+
+/* skeleton while loading */
+.sk{border-radius:18px;border:1px solid var(--line);background:linear-gradient(90deg,var(--card) 25%,var(--card2) 50%,var(--card) 75%);background-size:200% 100%;animation:sk 1.2s linear infinite;aspect-ratio:3/4.4}
+@keyframes sk{to{background-position:-200% 0}}
+
+/* back-to-top */
+.totop{position:fixed;bottom:calc(84px + env(safe-area-inset-bottom));inset-inline-start:16px;z-index:44;width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:var(--card2);color:var(--gold);font-size:20px;cursor:pointer;opacity:0;transform:translateY(20px);pointer-events:none;transition:opacity .25s,transform .25s,border-color .2s}
+.totop.on{opacity:1;transform:none;pointer-events:auto}
+.totop:hover{border-color:var(--gold)}
+
+/* game page slides in */
+.gp:not([hidden]) .gbody{animation:rise .45s both}
+.gcover img{transition:transform .5s}.gcover:hover img{transform:scale(1.05)}
+.mini{transition:transform .2s,border-color .2s}.mini:hover{transform:translateY(-4px)}
+.shots img{transition:transform .25s}.shots img:hover{transform:scale(1.03)}
+
+/* hero spotlight: HEXA hexagons + retro arcade screen */
+.hs{position:relative;margin:18px 0 6px;border-radius:28px;overflow:hidden;background:#05041a;box-shadow:0 0 0 2px var(--line),0 24px 70px rgba(79,107,255,.25)}
+.hs[hidden]{display:none}
+.hs-v{position:relative;height:clamp(380px,46vw,500px)}
+.hs-s{position:absolute;inset:0;visibility:hidden;clip-path:circle(0% at 30% 50%);transition:clip-path .95s cubic-bezier(.7,0,.2,1),visibility 0s .95s}
+.hs-s.on{visibility:visible;clip-path:circle(150% at 30% 50%);transition:clip-path .95s cubic-bezier(.7,0,.2,1),visibility 0s;z-index:1}
+.hs-bg{position:absolute;inset:0;background-size:cover;background-position:center;filter:saturate(1.15) contrast(1.05);transform:scale(1.12);transition:transform 7s ease-out}
+.hs-s.on .hs-bg{transform:scale(1)}
+/* light CRT scanlines + shade only where the text sits */
+.hs-s::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(0,0,0,.12) 0 1px,transparent 1px 4px)}
+.hs-s::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(270deg,rgba(5,4,26,.92) 0%,rgba(5,4,26,.7) 30%,rgba(5,4,26,.1) 58%,transparent 75%,rgba(5,4,26,.45) 100%),linear-gradient(0deg,rgba(5,4,26,.55) 0%,transparent 30%)}
+.hs-in{position:relative;z-index:2;height:100%;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:clamp(18px,4vw,60px);padding:24px clamp(20px,5vw,64px) 24px clamp(110px,12vw,150px)}
+
+/* text side */
+.hs-txt>*{opacity:0;transform:translateY(18px);transition:opacity .5s,transform .5s cubic-bezier(.2,.8,.2,1)}
+.hs-s.on .hs-txt>*{opacity:1;transform:none}
+.hs-s.on .hs-txt>*:nth-child(1){transition-delay:.45s}.hs-s.on .hs-txt>*:nth-child(2){transition-delay:.55s}.hs-s.on .hs-txt>*:nth-child(3){transition-delay:.65s}.hs-s.on .hs-txt>*:nth-child(4){transition-delay:.75s}.hs-s.on .hs-txt>*:nth-child(5){transition-delay:.85s}
+.hs-k{display:inline-flex;align-items:center;gap:8px;font-family:"PS2P",monospace;font-size:11px;color:var(--gold);letter-spacing:.08em;direction:ltr;text-shadow:2px 2px 0 #3b2a00}
+.hs-k::before{content:"";width:10px;height:10px;background:var(--pink);box-shadow:0 0 10px var(--pink);animation:blink 1s steps(2) infinite}
+@keyframes blink{50%{opacity:0}}
+.hs-txt h2{margin:12px 0 6px;font-size:clamp(30px,5.4vw,60px);line-height:1.05;font-weight:800;unicode-bidi:plaintext;text-align:right;color:#fff;text-shadow:3px 3px 0 var(--blue),6px 6px 0 rgba(255,95,174,.55)}
+.hs-txt p{margin:0;color:#d9d3ff;font-size:clamp(14px,1.6vw,17px);max-width:480px}
+.hs-row{display:flex;align-items:center;gap:14px;margin-top:18px;flex-wrap:wrap}
+.hs-coin{display:inline-flex;align-items:center;gap:8px;background:#120e33;border:2px solid var(--gold);border-radius:12px;padding:6px 14px;box-shadow:4px 4px 0 #8a5a00}
+.hs-coin small{color:var(--muted);font-size:12px}
+.hs-coin b{color:var(--gold);font-size:clamp(20px,2.6vw,26px);font-weight:800}
+.hs-go{border:0;border-radius:12px;padding:12px 22px;font-weight:800;font-size:16px;cursor:pointer;background:var(--pink);color:#2a0016;box-shadow:4px 4px 0 #6b1440;transition:transform .1s,box-shadow .1s}
+.hs-go:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 #6b1440}
+.hs-go:active{transform:translate(3px,3px);box-shadow:1px 1px 0 #6b1440}
+
+/* hexagon cover with spinning neon ring */
+.hx{--hx:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);clip-path:var(--hx)}
+.hs-art{position:relative;width:clamp(170px,24vw,300px);aspect-ratio:.866/1;transform:scale(.6) rotate(-30deg);opacity:0;transition:transform .9s cubic-bezier(.2,1.3,.4,1) .3s,opacity .5s .3s}
+.hs-s.on .hs-art{transform:none;opacity:1}
+.hs-art .ring{position:absolute;inset:0;background:conic-gradient(from 0deg,var(--gold),var(--pink),var(--blue),var(--lav),var(--gold));animation:spin 4s linear infinite}
+.hs-art .ring2{position:absolute;inset:-14px;opacity:.35;filter:blur(18px);background:conic-gradient(from 180deg,var(--pink),var(--blue),var(--gold),var(--pink))}
+.hs-art img{position:absolute;inset:6px;width:calc(100% - 12px);height:calc(100% - 12px);object-fit:cover;cursor:pointer;transition:transform .4s}
+.hs-art:hover img{transform:scale(1.06)}
+.hs-art .tilt{position:absolute;inset:0;transition:transform .2s ease-out;transform-style:preserve-3d}
+@keyframes spin{to{filter:hue-rotate(360deg)}}
+
+/* hexagon picker (side column on desktop) */
+.hs-hx{position:absolute;z-index:3;left:clamp(14px,2vw,28px);top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:6px}
+.hs-t{position:relative;width:62px;height:70px;border:0;padding:0;background:var(--line);cursor:pointer;transition:transform .2s,background .2s;flex:none}
+.hs-t img{position:absolute;inset:3px;width:calc(100% - 6px);height:calc(100% - 6px);object-fit:cover;filter:grayscale(.85) brightness(.6);transition:filter .3s}
+.hs-t:hover{transform:scale(1.08)}
+.hs-t:hover img{filter:none}
+.hs-t.on{background:var(--gold);transform:scale(1.12) translateX(6px)}
+.hs-t.on img{filter:none}
+.hs-t+.hs-t{margin-top:-12px}
+.hs-t:nth-child(even){left:34px}
+
+/* segmented arcade loading bar */
+.hs-bar{position:absolute;z-index:3;bottom:14px;right:clamp(20px,5vw,64px);width:min(260px,40%);height:10px;border:2px solid rgba(255,255,255,.25);border-radius:3px;padding:1px;direction:ltr}
+.hs-bar i{display:block;height:100%;width:0;background:repeating-linear-gradient(90deg,var(--gold) 0 8px,transparent 8px 11px)}
+.hs-bar.run i{animation:prog var(--dur,6s) steps(24) forwards}
+.hs.paused .hs-bar i{animation-play-state:paused}
+@keyframes prog{to{width:100%}}
+.hero.compact{display:none}
+
+@media(max-width:700px){
+  .hs{margin-top:10px;border-radius:20px}
+  .hs-v{height:500px}
+  .hs-in{grid-template-columns:1fr;grid-template-rows:auto 1fr;justify-items:center;align-items:start;padding:22px 18px 90px;gap:16px;text-align:center}
+  .hs-art{order:-1;width:150px}
+  .hs-txt h2{text-align:center}
+  .hs-txt p{margin:0 auto}
+  .hs-row{justify-content:center}
+  .hs-s::after{background:radial-gradient(ellipse at 50% 30%,transparent 15%,rgba(5,4,26,.9) 70%)}
+  .hs-hx{top:auto;bottom:24px;left:50%;transform:translateX(-50%);flex-direction:row;gap:4px}
+  .hs-t{width:44px;height:50px}
+  .hs-t+.hs-t{margin-top:0}
+  .hs-t:nth-child(even){left:0;transform:translateY(10px)}
+  .hs-t.on{transform:scale(1.15)}
+  .hs-t.on:nth-child(even){transform:translateY(10px) scale(1.15)}
+  .hs-bar{bottom:8px;right:50%;transform:translateX(50%);width:140px;height:8px;display:none}
+}
+
+.chip.hot{border-color:var(--gold);color:var(--gold);font-weight:800}
+.chip.hot.on{background:linear-gradient(135deg,var(--gold),#ff9f1c);color:#241500;border-color:transparent;box-shadow:0 4px 18px rgba(255,200,61,.45)}
+
+/* 3D tilt + light glare that follows the mouse (desktop only) */
+.card{position:relative;transform-style:preserve-3d}
+.card::before{content:"";position:absolute;inset:0;z-index:4;pointer-events:none;border-radius:inherit;background:radial-gradient(circle at var(--mx,50%) var(--my,0%),rgba(255,255,255,.22),rgba(255,255,255,.06) 25%,transparent 50%);opacity:0;transition:opacity .3s;mix-blend-mode:overlay}
+.card.tilting{transition:transform .08s linear,border-color .2s,box-shadow .25s}
+.card.tilting::before{opacity:1}
+.card.tilting .cover img{transform:scale(1.07) translate(var(--px,0),var(--py,0))}
+
+/* save badge, favourite heart, recently viewed */
+.save{font-style:normal;display:inline-block;margin-inline-start:6px;background:rgba(52,211,153,.15);color:var(--ok);border:1px solid rgba(52,211,153,.4);border-radius:20px;padding:0 7px;font-size:11px;font-weight:800;line-height:1.6}
+.gopts .save{font-size:12.5px;padding:1px 9px}
+.fav{position:absolute;z-index:5;bottom:8px;inset-inline-start:8px;width:34px;height:34px;border-radius:50%;border:1px solid rgba(255,255,255,.2);background:rgba(0,0,0,.6);backdrop-filter:blur(4px);font-size:16px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:transform .15s,background .2s}
+.fav:hover{transform:scale(1.15);background:rgba(255,95,174,.35)}
+.fav.on{background:rgba(255,95,174,.3);border-color:var(--pink)}
+.fav.inl{position:static;flex:none}
+.fav.bump{animation:bump .5s}
+.chip.love{border-color:var(--pink);color:#ffd1e8}
+.chip.love.on{background:var(--pink);color:#2a0016;border-color:var(--pink);box-shadow:0 4px 18px rgba(255,95,174,.45)}
+.seen{margin:6px 0 14px}
+.seen[hidden]{display:none}
+.seen h2{font-size:16px;margin:0 0 8px}
+.seenRow{display:flex;gap:10px;overflow-x:auto;padding-bottom:6px;scroll-snap-type:x mandatory;scrollbar-width:thin}
+.seenRow .mini{flex:0 0 130px;scroll-snap-align:start}
+
+/* Primary vs Secondary guide */
+.chip.ask{border-style:dashed;border-color:var(--lav);color:var(--lav)}
+.qlink{background:none;border:0;color:var(--lav);text-decoration:underline dotted;cursor:pointer;padding:0;font-size:13px;margin-inline-start:6px}
+.qlink:hover{color:var(--gold)}
+.gq{background:linear-gradient(135deg,#1d1650,#2a1240);border:2px solid var(--pink);border-radius:16px;padding:14px;margin:12px 0;text-align:center;animation:rise .35s}
+.gq-n{font-family:"PS2P",monospace;font-size:10px;color:var(--gold);direction:rtl}
+.gq-q{font-weight:800;font-size:16px;margin:8px 0 12px}
+.gq-b{display:flex;gap:10px;justify-content:center}
+.gq-b button{flex:1;max-width:140px;border:0;border-radius:12px;padding:10px;font-weight:800;cursor:pointer;background:var(--card2);color:var(--text);box-shadow:3px 3px 0 #000;transition:transform .1s}
+.gq-b button:first-child{background:var(--gold);color:#241500}
+.gq-b button:active{transform:translate(2px,2px);box-shadow:1px 1px 0 #000}
+.gq-res{border-radius:16px;padding:14px;margin:12px 0;display:flex;flex-direction:column;gap:6px;align-items:center;text-align:center;animation:pop .4s}
+.gq-res.p{background:rgba(79,107,255,.18);border:2px solid var(--blue)}.gq-res.s{background:rgba(255,200,61,.14);border:2px solid var(--gold)}
+.gq-res b{font-size:18px}.gq-res span{color:#d9d3ff;font-size:14px}
+.gq-again{background:none;border:0;color:var(--muted);text-decoration:underline;cursor:pointer;font-size:12px}
+.vs{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
+.vsc{border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:6px;font-size:13px;background:var(--card2)}
+.vsc.p{border:1px solid var(--blue)}.vsc.s{border:1px solid var(--gold)}
+.vsc b{font-size:16px;margin-bottom:2px}
+.vsc .y::before{content:"✔ ";color:var(--ok);font-weight:800}
+.vsc .n::before{content:"✖ ";color:var(--bad);font-weight:800}
+.vsc em{font-style:normal;color:var(--lav);font-size:12px;margin-top:auto;padding-top:6px;border-top:1px dashed var(--line)}
+.rules{background:var(--card);border:1px dashed var(--line);border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:6px;font-size:13px;margin-top:8px}
+.rules span::before{content:"⛔ "}
+.rules i{font-style:normal;font-weight:800;color:var(--gold)}
+.rules small{color:var(--ok);font-weight:700}
+@media(max-width:420px){.vs{grid-template-columns:1fr}}
+
+#cnt.slogan{font-size:15px;font-weight:800;background:linear-gradient(90deg,var(--gold),var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent}
+
+/* featured games */
+.card.feat{border-color:rgba(255,200,61,.55);box-shadow:0 0 0 1px rgba(255,200,61,.25),0 10px 30px rgba(255,200,61,.12)}
+.card.feat.vis:hover{border-color:var(--gold);box-shadow:0 14px 34px rgba(255,200,61,.28),0 0 0 1px var(--gold)}
+.tag.feat{top:8px;bottom:auto;inset-inline-start:auto;inset-inline-end:8px;direction:rtl;background:linear-gradient(135deg,var(--gold),#ff9f1c);color:#241500;border-color:transparent;z-index:3}
+.cover .tag,.cover .plat{z-index:3}
+
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.card{opacity:1;transform:none}}
 </style>
 </head>
 <body>
-<header class="top"><div class="wrap bar">
+<div class="orbs" aria-hidden="true"><i></i><i></i><i></i></div><header class="top"><div class="wrap bar">
   <a class="brand" href="#"><img src="assets/logo.png" alt="HEXA STORE" /><div><b id="siteName">HEXA <i>STORE</i></b><small id="tagline">Your Gaming World</small></div></a>
   <label class="search">
     <input id="q" type="search" placeholder="دوّر على لعبة… (Elden Ring)" autocomplete="off" />
@@ -202,12 +436,11 @@ footer{border-top:1px solid var(--line);color:var(--muted);text-align:center;pad
 </div></header>
 
 <main class="wrap">
-  <section class="hero">
+  <section class="hs" id="hs" hidden aria-roledescription="carousel"></section>
+  <section class="hero" id="heroSec">
     <img class="heroLogo" src="assets/logo.png" alt="HEXA STORE" />
     <h1>ألعاب <span>بلايستيشن</span> بأحسن سعر</h1>
-    <p>اختار لعبتك، شوف سعرها، وكلمنا على ماسنجر أو واتساب وتستلمها فورًا.</p>
-    <div class="steps"><span class="step">① اختار اللعبة</span><span class="step">② دوس على سعر النسخة</span><span class="step">③ ضيف للسلة واطلب</span></div>
-  </section>
+    <p>اختار لعبتك، شوف سعرها، وكلمنا على ماسنجر أو واتساب وتستلمها فورًا.</p>  </section>
 
   <div class="filters" id="filters">
     <span class="sp"></span>
@@ -219,8 +452,9 @@ footer{border-top:1px solid var(--line);color:var(--muted);text-align:center;pad
     </select>
   </div>
   <div class="filters" id="genres" style="padding-top:0"></div>
-  <div class="meta"><span><i class="dot"></i><span id="upd">بيحمّل…</span></span><span id="cnt"></span></div>
-  <div class="grid" id="grid"><div class="empty">بيحمّل الألعاب…</div></div>
+  <section class="seen" id="seen" hidden></section>
+  <div class="meta"><span id="cnt"></span></div>
+  <div class="grid" id="grid"><div class="sk"></div><div class="sk"></div><div class="sk"></div><div class="sk"></div><div class="sk"></div><div class="sk"></div><div class="sk"></div><div class="sk"></div></div>
 </main>
 
 <footer>© <span id="yr"></span> <b id="foot">HEXA STORE</b> · الأسعار بالجنيه المصري، وسعر الدولار هو السعر الحالي في متجر بلايستيشن الأمريكي.<div id="flinks" style="margin-top:8px"></div></footer>
@@ -229,6 +463,7 @@ footer{border-top:1px solid var(--line);color:var(--muted);text-align:center;pad
 <div class="gp" id="gp" hidden></div>
 <div class="ov" id="ov"><div class="sheet" id="sheet"></div></div>
 <div class="toast" id="toast"></div>
+<button class="totop" id="totop" type="button" aria-label="لفوق">↑</button>
 
 <script>
 (() => {
@@ -258,12 +493,14 @@ footer{border-top:1px solid var(--line);color:var(--muted);text-align:center;pad
         if (c.instagram && !/YOUR_/i.test(c.instagram)) a.push(`<a href="${esc(c.instagram.replace("ig.me/m/", "instagram.com/"))}" target="_blank" rel="noopener" style="color:var(--lav)">انستجرام</a>`);
         $("#flinks").innerHTML = a.join(" · "); }
       ALL = data.games || []; UPDATED = data.updatedAt; syncCart();
+      DOLLAR = Number(data.dollar) || Number(CFG.fallbackDollar) || 50;
+      buildHero();
       if (first) { const m = location.hash.match(/^#g=(.+)$/); if (m) { const i = ALL.findIndex((g) => g.id === decodeURIComponent(m[1])); if (i >= 0) openPage(i, false); } }
       buildGenres(); render(); stamp();
     } catch (e) { if (first) $("#grid").innerHTML = '<div class="empty">مقدرناش نحمّل الألعاب دلوقتي. جرّب تحدّث الصفحة.</div>'; }
   }
   function stamp() {
-    if (!UPDATED) return;
+    if (!UPDATED || !$("#upd")) return;
     const mins = Math.max(0, Math.round((Date.now() - new Date(UPDATED).getTime()) / 6e4));
     $("#upd").textContent = "الأسعار محدّثة " + (mins < 1 ? "من لحظات" : mins < 60 ? `من ${mins} دقيقة` : mins < 1440 ? `من ${Math.round(mins / 60)} ساعة` : "من أكتر من يوم");
   }
@@ -282,8 +519,14 @@ footer{border-top:1px solid var(--line);color:var(--muted);text-align:center;pad
     const cnt = {};
     ALL.forEach((g) => (g.genres || []).forEach((x) => (cnt[x] = (cnt[x] || 0) + 1)));
     const list = Object.entries(cnt).sort((a, b) => b[1] - a[1]).slice(0, 14);
-    $("#genres").innerHTML = list.length ? `<button class="chip${F.genre ? "" : " on"}" data-genre="">كل الأنواع</button>` +
-      list.map(([g]) => `<button class="chip${F.genre === g ? " on" : ""}" data-genre="${esc(g)}">${esc(g)}</button>`).join("") : "";
+    const extra = (CFG.chips || []).filter((c) => c && c.label && c.match)
+      .map((c) => `<button class="chip hot${F.genre === "@" + c.match ? " on" : ""}" data-genre="@${esc(c.match)}">${esc(c.label)}</button>`).join("");
+    const favN = FAV.filter((id) => ALL.some((g) => g.id === id)).length;
+    const love = favN ? `<button class="chip love${F.genre === "♥" ? " on" : ""}" data-genre="♥">❤️ المفضلة (${favN})</button>` : "";
+    if (!favN && F.genre === "♥") F.genre = "";
+    $("#genres").innerHTML = list.length ? `<button class="chip${F.genre ? "" : " on"}" data-genre="">كل الأنواع</button>` + love + extra +
+      list.map(([g]) => `<button class="chip${F.genre === g ? " on" : ""}" data-genre="${esc(g)}">${esc(g)}</button>`).join("") +
+      `<button class="chip ask" type="button" data-guide="1">❓ Primary ولا Secondary؟</button>` : "";
   }
   // ---- smart search: ignores apostrophes/spaces/dashes, matches words in any order, forgives small typos
   function lev(a, b) {
@@ -314,15 +557,22 @@ footer{border-top:1px solid var(--line);color:var(--muted);text-align:center;pad
     return ALL.map((g) => ({ g, s: nameScore(g, q, qt) })).filter((x) => x.s != null)
       .sort((a, b) => a.s - b.s || a.g.name.length - b.g.name.length).slice(0, limit || 400).map((x) => x.g);
   }
+  function featRank(g) {
+    const list = (CFG.featured || []).map(norm), i = list.indexOf(g._c || (g._c = norm(g.name)));
+    return i < 0 ? 1e9 : i;
+  }
   function view() {
     const q = norm(F.q);
     const pool = q ? search(F.q) : ALL;
-    let r = pool.filter((g) => !F.genre || (g.genres || []).includes(F.genre));
+    // a chip from site.config.json → chips filters by name ("@<text>"); the others filter by genre
+    const nm = F.genre.startsWith("@") ? norm(F.genre.slice(1)) : "";
+    let r = pool.filter((g) => !F.genre || (F.genre === "♥" ? isFav(g.id) : nm ? (g._c || (g._c = norm(g.name))).includes(nm) : (g.genres || []).includes(F.genre)));
     const s = F.sort;
     if (q && s === "name") return r; // search results stay in relevance order
     r.sort((a, b) => s === "low" ? minPrice(a) - minPrice(b) : s === "high" ? (minPrice(b) === Infinity ? -1 : minPrice(b)) - (minPrice(a) === Infinity ? -1 : minPrice(a))
       : s === "sale" ? (b.usd?.pct || 0) - (a.usd?.pct || 0) : a.name.localeCompare(b.name, "en"));
     r.sort((a, b) => Number(anyAvail(b)) - Number(anyAvail(a))); // silently: games you can deliver right now come first
+    if (s === "name") r.sort((a, b) => featRank(a) - featRank(b)); // featured games (site.config.json → featured) go first, in that order
     return r;
   }
   function img(g) {
@@ -330,14 +580,53 @@ footer{border-top:1px solid var(--line);color:var(--muted);text-align:center;pad
     const u = g.cover + (g.cover.includes("?") ? "&" : "?") + "w=520";
     return `<span class="bg" style="background-image:url('${esc(u)}')"></span><img src="${esc(u)}" alt="${esc(g.name)}" loading="lazy" decoding="async" onerror="this.remove()" />`;
   }
+  // ---- "وفّر X%": our price vs. the official PlayStation Store price converted to EGP
+  let DOLLAR = 50;
+  function savePct(g, k) {
+    const off = g.usd && g.usd.now > 0 ? g.usd.now * DOLLAR : 0, p = g.prices[k];
+    if (!off || p == null) return 0;
+    const s = Math.round((1 - p / off) * 100);
+    return s >= 10 ? Math.min(s, 95) : 0;
+  }
+  function optBtn(g, i, k, label) {
+    const s = savePct(g, k);
+    return `<button class="opt${inCart(g.id, k) ? " in" : ""}" data-i="${i}" data-k="${k}"><span class="l">${label}${s ? `<em class="save">وفّر ${s}%</em>` : ""}</span><span class="p">${fmt(g.prices[k])}<small>${esc(CFG.currency)}</small></span></button>`;
+  }
+  // ---- favourites + recently viewed (saved on the visitor's own device)
+  const FK = "hexa.fav.v1", SK = "hexa.seen.v1";
+  const readSet = (key) => { try { return JSON.parse(localStorage.getItem(key) || "[]").filter((x) => typeof x === "string"); } catch { return []; } };
+  const writeSet = (key, v) => { try { localStorage.setItem(key, JSON.stringify(v)); } catch { /* private mode */ } };
+  let FAV = readSet(FK), SEEN = readSet(SK);
+  const isFav = (id) => FAV.includes(id);
+  const heart = (g) => `<button class="fav${isFav(g.id) ? " on" : ""}" type="button" data-fav="${esc(g.id)}" aria-label="المفضلة">${isFav(g.id) ? "❤️" : "🤍"}</button>`;
+  function toggleFav(id, btn) {
+    const on = !isFav(id);
+    FAV = on ? [id, ...FAV] : FAV.filter((x) => x !== id);
+    writeSet(FK, FAV);
+    document.querySelectorAll(`[data-fav="${CSS.escape(id)}"]`).forEach((b) => { b.classList.toggle("on", on); b.textContent = on ? "❤️" : "🤍"; if (on) bump(b); });
+    toast(on ? "اتحفظت في المفضلة ❤️" : "اتشالت من المفضلة");
+    buildGenres();
+    if (F.genre === "♥") render();
+  }
+  function markSeen(g) {
+    SEEN = [g.id, ...SEEN.filter((x) => x !== g.id)].slice(0, 12);
+    writeSet(SK, SEEN);
+  }
+  function seenRow() {
+    const box = $("#seen");
+    const list = SEEN.map((id) => ALL.findIndex((g) => g.id === id)).filter((i) => i >= 0);
+    if (!list.length || F.q || F.genre) { box.hidden = true; return; }
+    box.innerHTML = `<h2>👀 شفتها قبل كده</h2><div class="seenRow">${list.map((i) => { const g = ALL[i]; return `<div class="mini" data-open="${i}">${g.cover ? `<img src="${esc(withW(g.cover, 240))}" alt="" loading="lazy" />` : '<img alt="" />'}<div><b>${esc(g.name)}</b><small>من ${fmt(minPrice(g))} ${esc(CFG.currency)}</small></div></div>`; }).join("")}</div>`;
+    box.hidden = false;
+  }
   function card(g, i) {
-    const a = g.avail;
-    const opts = SLOTS.filter(([k]) => g.prices[k] != null).map(([k, label]) => {
-      return `<button class="opt${inCart(g.id, k) ? " in" : ""}" data-i="${i}" data-k="${k}"><span class="l">${label}</span><span class="p">${fmt(g.prices[k])}<small>${esc(CFG.currency)}</small></span></button>`;
-    }).join("");
+    const opts = SLOTS.filter(([k]) => g.prices[k] != null).map(([k, label]) => optBtn(g, i, k, label)).join("");
     const u = g.usd;
-    return `<article class="card">
+    const feat = featRank(g) < 1e9;
+    return `<article class="card${feat ? " feat" : ""}">
       <div class="cover" data-open="${i}">${img(g)}
+        ${heart(g)}
+        ${feat ? '<span class="tag feat">⭐ مميزة</span>' : ""}
         ${u && u.pct > 0 ? `<span class="tag sale">🔥 -${u.pct}%</span>` : ""}
         <span class="plat">${platsOf(g).map((p) => `<span>${p}</span>`).join("")}</span>
       </div>
@@ -354,8 +643,136 @@ footer{border-top:1px solid var(--line);color:var(--muted);text-align:center;pad
     const q = norm(F.q), exact = q && r.some((g) => norm(g.name).includes(q));
     const hint = q && r.length && !exact ? `<div class="hint">مفيش لعبة بالاسم ده بالظبط. دي أقرب نتايج لـ "${esc(F.q)}":</div>` : "";
     $("#grid").innerHTML = r.length ? hint + r.map((g) => card(g, ALL.indexOf(g))).join("") : '<div class="empty">مفيش لعبة بالاسم ده. جرّب كلمة تانية، أو كلمنا ونوفّرهالك.</div>';
-    $("#cnt").textContent = r.length + " لعبة";
+    // no search/filter → the store's slogan; while searching or filtering → how many games matched
+    $("#cnt").textContent = q || F.genre ? r.length + " لعبة" : (CFG.slogan || "أكبر مكتبة ألعاب بأرخص سعر وأفضل خدمة");
+    $("#cnt").classList.toggle("slogan", !(q || F.genre));
+    seenRow();
+    reveal();
   }
+
+  // ------------------------------------------------------------------ announcement + hero slider (site.config.json → announce / hero)
+  const withW = (u, w) => u + (u.includes("?") ? "&" : "?") + "w=" + w;
+  let HS = { items: [], i: 0, t: 0, paused: false };
+  const HS_MS = 6000;
+  function buildHero() {
+    const items = (CFG.hero || []).map((h) => {
+      const o = typeof h === "string" ? { name: h } : h;
+      const i = ALL.findIndex((g) => norm(g.name) === norm(o.name || ""));
+      return i < 0 ? null : { ...o, i, g: ALL[i] };
+    }).filter(Boolean);
+    const box = $("#hs");
+    if (!items.length) { box.hidden = true; $("#heroSec").classList.remove("compact"); return; }
+    const keep = HS.items.length ? Math.min(HS.i, items.length - 1) : 0;
+    HS.items = items;
+    const slides = items.map((h, n) => {
+      const g = h.g, shot = h.bg || (g.shots || [])[Number(h.shot) || 0] || (g.shots || [])[0];
+      const bg = shot ? (h.bg ? shot : withW(shot, 1920)) : (g.cover ? withW(g.cover, 1000) : "");
+      const mp = minPrice(g), sale = g.usd && g.usd.pct > 0;
+      return `<div class="hs-s" data-n="${n}">
+        <div class="hs-bg" style="${bg ? `background-image:url('${esc(bg)}')` : ""}"></div>
+        <div class="hs-in">
+          <div class="hs-txt">
+            <span class="hs-k">${esc(h.badge || (sale ? `SALE -${g.usd.pct}%` : n === 0 ? "HEXA PICK" : "NOW PLAYING"))}</span>
+            <h2>${esc(h.title || g.name)}</h2>
+            <p>${esc(h.text || "")}</p>
+            <div class="hs-row">
+              ${mp !== Infinity ? `<span class="hs-coin"><small>من</small><b>${fmt(mp)} ${esc(CFG.currency)}</b></span>` : ""}
+              <button class="hs-go" type="button" data-open="${h.i}">🎮 شوف الأسعار</button>
+            </div>
+          </div>
+          ${g.cover ? `<div class="hs-art"><div class="tilt"><span class="ring2 hx"></span><span class="ring hx"></span><img class="hx" src="${esc(withW(g.cover, 600))}" alt="${esc(g.name)}" data-open="${h.i}" /></div></div>` : ""}
+        </div>
+      </div>`;
+    }).join("");
+    const hexes = items.map((h, n) => `<button class="hs-t hx" type="button" data-hs="${n}" title="${esc(h.title || h.g.name)}" aria-label="${esc(h.title || h.g.name)}">${h.g.cover ? `<img class="hx" src="${esc(withW(h.g.cover, 140))}" alt="" />` : ""}</button>`).join("");
+    box.innerHTML = `<div class="hs-v">${slides}</div>${items.length > 1 ? `<div class="hs-hx">${hexes}</div><div class="hs-bar" style="--dur:${HS_MS}ms"><i></i></div>` : ""}`;
+    box.hidden = false;
+    $("#heroSec").classList.add("compact");
+    hsGo(keep);
+  }
+  function hsGo(n) {
+    const L = HS.items.length; if (!L) return;
+    HS.i = ((n % L) + L) % L;
+    document.querySelectorAll("#hs .hs-s").forEach((s, k) => s.classList.toggle("on", k === HS.i));
+    document.querySelectorAll("#hs .hs-t").forEach((t, k) => t.classList.toggle("on", k === HS.i));
+    const bar = $("#hs .hs-bar"); if (bar) { bar.classList.remove("run"); void bar.offsetWidth; bar.classList.add("run"); }
+    clearTimeout(HS.t);
+    if (L > 1 && !HS.paused && !RM) HS.t = setTimeout(() => hsGo(HS.i + 1), HS_MS);
+  }
+  (() => {
+    const box = $("#hs");
+    box.addEventListener("click", (e) => {
+      const t = e.target.closest("[data-hs]"); if (t) { hsGo(Number(t.dataset.hs)); return; }
+    });
+    box.addEventListener("mousemove", (e) => {   // the hexagon cover leans toward the mouse
+      if (RM) return;
+      const t = $("#hs .hs-s.on .tilt"); if (!t) return;
+      const r = box.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+      t.style.transform = `perspective(700px) rotateY(${x * 22}deg) rotateX(${-y * 22}deg)`;
+    });
+    box.addEventListener("mouseleave", () => { const t = $("#hs .hs-s.on .tilt"); if (t) t.style.transform = ""; });
+    box.addEventListener("mouseenter", () => { HS.paused = true; box.classList.add("paused"); clearTimeout(HS.t); });
+    box.addEventListener("mouseleave", () => { HS.paused = false; box.classList.remove("paused"); hsGo(HS.i); });
+    let x0 = null;
+    box.addEventListener("touchstart", (e) => { x0 = e.touches[0].clientX; }, { passive: true });
+    box.addEventListener("touchend", (e) => { if (x0 == null) return; const dx = e.changedTouches[0].clientX - x0; x0 = null; if (Math.abs(dx) > 45) hsGo(HS.i + (dx > 0 ? 1 : -1)); }, { passive: true });
+    document.addEventListener("visibilitychange", () => { if (document.hidden) clearTimeout(HS.t); else if (!HS.paused) hsGo(HS.i); });
+  })();
+
+  // ------------------------------------------------------------------ motion
+  const RM = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const IO = "IntersectionObserver" in window && !RM ? new IntersectionObserver((ents) => {
+    let n = 0;
+    ents.forEach((en) => { if (en.isIntersecting) { const el = en.target; el.style.transitionDelay = Math.min(n++ * 45, 360) + "ms"; el.classList.add("vis"); IO.unobserve(el); setTimeout(() => (el.style.transitionDelay = ""), 900); } });
+  }, { rootMargin: "0px 0px -40px 0px" }) : null;
+  function reveal() {
+    const cards = document.querySelectorAll("#grid .card:not(.vis)");
+    if (!IO) { cards.forEach((c) => c.classList.add("vis")); return; }
+    cards.forEach((c) => IO.observe(c));
+  }
+  function ripple(btn, e) {
+    if (RM) return;
+    const r = btn.getBoundingClientRect(), s = Math.max(r.width, r.height), d = document.createElement("span");
+    d.className = "rip"; d.style.width = d.style.height = s + "px";
+    d.style.left = (e.clientX - r.left - s / 2) + "px"; d.style.top = (e.clientY - r.top - s / 2) + "px";
+    btn.appendChild(d); setTimeout(() => d.remove(), 600);
+  }
+  function bump(el) { if (!el || RM) return; el.classList.remove("bump"); void el.offsetWidth; el.classList.add("bump"); }
+  function flyToCart(btn) {
+    if (RM || !btn) return;
+    const src = btn.closest(".card, .gp")?.querySelector(".cover img, .gcover img");
+    const bar = $("#cartbar"), dst = !bar.hidden ? bar : $("#topCart");
+    if (!src || !dst) { bump(dst); return; }
+    const a = src.getBoundingClientRect(), b = dst.getBoundingClientRect();
+    const f = document.createElement("img");
+    f.className = "fly"; f.src = src.currentSrc || src.src;
+    f.style.left = (a.left + a.width / 2 - 30) + "px"; f.style.top = (a.top + a.height / 2 - 30) + "px";
+    document.body.appendChild(f);
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      f.style.transform = `translate(${b.left + b.width / 2 - (a.left + a.width / 2)}px, ${b.top + b.height / 2 - (a.top + a.height / 2)}px) scale(.25) rotate(20deg)`;
+      f.style.opacity = ".3";
+    }));
+    setTimeout(() => { f.remove(); bump(dst); bump($("#topCart")); }, 720);
+  }
+  // cards lean toward the mouse, with a light glare under the cursor
+  if (!RM && matchMedia("(hover: hover) and (pointer: fine)").matches) {
+    let cur = null;
+    const reset = (c) => { if (!c) return; c.classList.remove("tilting"); c.style.transform = ""; };
+    $("#grid").addEventListener("mousemove", (e) => {
+      const c = e.target.closest(".card.vis");
+      if (c !== cur) { reset(cur); cur = c; }
+      if (!c) return;
+      const r = c.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+      c.classList.add("tilting");
+      c.style.transform = `perspective(900px) rotateX(${(0.5 - y) * 16}deg) rotateY(${(x - 0.5) * 16}deg) translateY(-6px) scale(1.02)`;
+      c.style.setProperty("--mx", x * 100 + "%"); c.style.setProperty("--my", y * 100 + "%");
+      c.style.setProperty("--px", (x - 0.5) * -10 + "px"); c.style.setProperty("--py", (y - 0.5) * -10 + "px");
+    });
+    $("#grid").addEventListener("mouseleave", () => { reset(cur); cur = null; });
+  }
+  const onScroll = () => { const y = window.scrollY; $("header.top").classList.toggle("scrolled", y > 10); $("#totop").classList.toggle("on", y > 900); };
+  window.addEventListener("scroll", onScroll, { passive: true });
+  $("#totop").addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
 
   // ------------------------------------------------------------------ cart + order sheet
   const CK = "hexa.cart.v1";
@@ -392,8 +809,10 @@ footer{border-top:1px solid var(--line);color:var(--muted);text-align:center;pad
     if (inCart(g.id, k)) { CART = CART.filter((x) => !(x.id === g.id && x.k === k)); toast("اتشالت من السلة"); }
     else { CART.push({ id: g.id, k, name: g.name, label, price: g.prices[k] }); toast("اتضافت للسلة 🛒 تقدر تكمّل تختار ألعاب تانية"); }
     saveCart();
-    if (btn) { btn.classList.toggle("in", inCart(g.id, k)); }
+    const added = inCart(g.id, k);
+    if (btn) { btn.classList.toggle("in", added); }
     updateBar();
+    if (added) flyToCart(btn);
     if ($("#ov").classList.contains("on")) openCart();
   }
   function contactButtons() {
@@ -416,6 +835,59 @@ footer{border-top:1px solid var(--line);color:var(--muted);text-align:center;pad
       <button class="go cp" data-go="copy"><span class="ic">📋</span><span>انسخ الرسالة<small>للصقها في أي شات</small></span></button>
       ${CART.length ? '<button class="close" id="clearBtn" type="button">تفريغ السلة</button>' : ""}
       <button class="close" id="closeBtn" type="button">كمّل اختيار ألعاب</button>`;
+    $("#ov").classList.add("on");
+    document.body.style.overflow = "hidden";
+  }
+  // ------------------------------------------------------------------ Primary vs Secondary guide (+ 3-question picker)
+  const GQ = [
+    { q: "عايز تلعب من حسابك إنت وسيفاتك وتروفيزك تفضل عندك؟", p: 2, s: 0 },
+    { q: "النت عندك بيقطع أو مش دايمًا شغال؟", p: 5, s: 0 },   // no steady internet → Secondary can't work, so Primary always wins
+    { q: "أهم حاجة عندك إنك توفّر في السعر؟", p: 0, s: 2 },
+  ];
+  let GA = [];
+  function guideHTML() {
+    const done = GA.length === GQ.length;
+    let pick = "";
+    if (done) {
+      const sc = GA.reduce((a, yes, n) => (yes ? { p: a.p + GQ[n].p, s: a.s + GQ[n].s } : a), { p: 0, s: 1 });
+      pick = sc.p > sc.s ? "p" : "s";
+    }
+    const quiz = done
+      ? `<div class="gq-res ${pick}"><b>${pick === "p" ? "🔷 الأنسب ليك: Primary" : "🔶 الأنسب ليك: Secondary"}</b><span>${pick === "p" ? "هتلعب براحتك من حسابك وحتى من غير نت." : "هتوفّر فلوس كتير، وطالما النت عندك ثابت مش هتحس بفرق."}</span><button class="gq-again" type="button" data-gq="reset">جاوب تاني</button></div>`
+      : `<div class="gq"><div class="gq-n">سؤال ${GA.length + 1} من ${GQ.length}</div><div class="gq-q">${GQ[GA.length].q}</div><div class="gq-b"><button type="button" data-gq="1">أيوه</button><button type="button" data-gq="0">لأ</button></div></div>`;
+    return `
+      <h3>🎮 Primary ولا Secondary؟</h3>
+      <div class="how" style="margin-top:2px">اللعبة واحدة بالظبط في الاتنين، الفرق في إنت هتلعبها إزاي وبكام.</div>
+      ${quiz}
+      <div class="vs">
+        <div class="vsc p"><b>🔷 Primary</b>
+          <span class="y">اللعبة بتشتغل على بروفايلك، والسيفات والتروفيز عندك</span>
+          <span class="y">تلعب عادي من غير نت</span>
+          <span class="y">أي حساب على جهازك يقدر يلعبها</span>
+          <span class="n">سعره أعلى شوية</span>
+          <em>لو عايز تلعب براحتك ومن حسابك</em>
+        </div>
+        <div class="vsc s"><b>🔶 Secondary</b>
+          <span class="y">أرخص بفرق كبير</span>
+          <span class="y">نفس اللعبة كاملة وبكل التحديثات</span>
+          <span class="n">بتلعب من الحساب اللي بنسلّمهولك</span>
+          <span class="n">لازم النت يبقى شغال وإنت بتلعب</span>
+          <em>لو عايز توفّر والنت عندك ثابت</em>
+        </div>
+      </div>
+      <div class="how">💡 <b>PS4 ولا PS5؟</b> اختار النسخة اللي على قد جهازك. أغلب ألعاب PS4 بتشتغل على PS5 كمان، ولو مش متأكد اسألنا.</div>
+      <div class="rules"><b>🛡️ عشان الضمان يفضل شغال</b>
+        <span>متغيّرش الإيميل أو الباسورد أو أي بيانات في الحساب اللي استلمته.</span>
+        <span>متشتريش حاجة ومتضيفش أي كارت على الحساب.</span>
+        <span><i>Secondary:</i> متعملش الحساب Primary على جهازك، لأن ده بيبوّظ اللعبة على زبون تاني شاريها Primary.</span>
+        <span><i>Primary:</i> متعملش الحساب Primary على أي جهاز غير جهازك.</span>
+        <small>طول ما إنت ملتزم بالشروط دي اللعبة بتاعتك، ولو حصلت أي مشكلة في الحساب بنحلهالك.</small>
+      </div>
+      <button class="close" id="closeBtn" type="button">تمام، فهمت</button>`;
+  }
+  function openGuide(reset) {
+    if (reset) GA = [];
+    $("#sheet").innerHTML = guideHTML();
     $("#ov").classList.add("on");
     document.body.style.overflow = "hidden";
   }
@@ -451,12 +923,11 @@ footer{border-top:1px solid var(--line);color:var(--muted);text-align:center;pad
     const g = ALL[i]; if (!g) return;
     OPEN_I = i;
     const u = g.usd, pl = platsOf(g);
-    const opts = SLOTS.filter(([k]) => g.prices[k] != null).map(([k, label]) =>
-      `<button class="opt${inCart(g.id, k) ? " in" : ""}" data-i="${i}" data-k="${k}"><span class="l">${label}</span><span class="p">${fmt(g.prices[k])}<small>${esc(CFG.currency)}</small></span></button>`).join("");
+    const opts = SLOTS.filter(([k]) => g.prices[k] != null).map(([k, label]) => optBtn(g, i, k, label)).join("");
     const shots = (g.shots || []).map((s) => `<img src="${esc(s + (s.includes("?") ? "&" : "?") + "w=640")}" alt="" loading="lazy" data-zoom="${esc(s)}" />`).join("");
     const sim = similar(g, i).map((r) => `<div class="mini" data-open="${r.j}">${r.x.cover ? `<img src="${esc(r.x.cover + (r.x.cover.includes("?") ? "&" : "?") + "w=240")}" alt="" loading="lazy" />` : '<img alt="" />'}<div><b>${esc(r.x.name)}</b><small>من ${fmt(minPrice(r.x))} ${esc(CFG.currency)}</small></div></div>`).join("");
     $("#gp").innerHTML = `
-      <div class="top"><button class="iconb" data-gclose="1">→ رجوع</button><span class="t">${esc(g.name)}</span><button class="iconb" data-share="1">🔗 شير</button></div>
+      <div class="top"><button class="iconb" data-gclose="1">→ رجوع</button><span class="t">${esc(g.name)}</span>${heart(g).replace('class="fav', 'class="fav inl')}<button class="iconb" data-share="1">🔗 شير</button></div>
       <div class="gbody">
         <div class="gside"><div class="gcover">${gcover(g, 700)}</div></div>
         <div class="ginfo">
@@ -466,7 +937,7 @@ footer{border-top:1px solid var(--line);color:var(--muted);text-align:center;pad
             ${pl.map((p) => `<span class="pill p">${p}</span>`).join("")}
           </div>
           ${u ? `<div class="gusd">سعرها في متجر بلايستيشن الرسمي: <b>${usd(u.now)}</b>${u.pct > 0 ? `<s>${usd(u.base)}</s><span class="tag sale" style="position:static;display:inline-block">🔥 -${u.pct}%</span>` : ""}</div>` : ""}
-          <div class="how">اختار نسختك، ودوس عليها تتضاف للسلة:</div>
+          <div class="how">اختار نسختك، ودوس عليها تتضاف للسلة: <button class="qlink" type="button" data-guide="1">❓ إيه الفرق بين Primary وSecondary؟</button></div>
           <div class="gopts">${opts}</div>
           <div class="gnote">بتستلم اللعبة بعد التأكيد على حسابك مباشرة، والدفع بيتم من خلال الشات.</div>
           ${g.desc ? `<div class="sec2"><h2>عن اللعبة</h2><div class="gdesc">${esc(g.desc)}</div></div>` : ""}
@@ -479,6 +950,7 @@ footer{border-top:1px solid var(--line);color:var(--muted);text-align:center;pad
   function openPage(i, push) {
     if (OPEN_I < 0) SCROLL_Y = window.scrollY;
     renderPage(i);
+    markSeen(ALL[i]);
     $("#gp").hidden = false; $("#gp").scrollTop = 0;
     document.body.style.overflow = "hidden";
     document.title = ALL[i].name + " | Hexa Store";
@@ -501,6 +973,10 @@ footer{border-top:1px solid var(--line);color:var(--muted);text-align:center;pad
   // ------------------------------------------------------------------ events
   document.addEventListener("click", (e) => {
     const t = e.target;
+    const fv = t.closest("[data-fav]"); if (fv) { toggleFav(fv.dataset.fav, fv); return; }
+    if (t.closest("[data-guide]")) { openGuide(true); return; }
+    const gq = t.closest("[data-gq]");
+    if (gq) { if (gq.dataset.gq === "reset") GA = []; else GA.push(gq.dataset.gq === "1"); openGuide(false); return; }
     const ge = t.closest("[data-genre]");
     if (ge) { F.genre = ge.dataset.genre; buildGenres(); render(); return; }
     const zm = t.closest("[data-zoom]"); if (zm) { window.open(zm.dataset.zoom, "_blank", "noopener"); return; }
@@ -514,7 +990,7 @@ footer{border-top:1px solid var(--line);color:var(--muted);text-align:center;pad
     const opn = t.closest("[data-open]");
     if (opn && !t.closest(".opt")) { openPage(Number(opn.dataset.open)); return; }
     const op = t.closest(".opt[data-i]");
-    if (op) { toggleCart(ALL[Number(op.dataset.i)], op.dataset.k, op); return; }
+    if (op) { ripple(op, e); toggleCart(ALL[Number(op.dataset.i)], op.dataset.k, op); return; }
     const rm = t.closest("[data-rm]");
     if (rm) { CART.splice(Number(rm.dataset.rm), 1); saveCart(); updateBar(); render(); openCart(); return; }
     const gb = t.closest("[data-go]"); if (gb) { go(gb.dataset.go); return; }

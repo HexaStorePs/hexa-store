@@ -1,6 +1,7 @@
 {
   "siteName": "HEXA STORE",
   "tagline": "Your Gaming World",
+  "slogan": "أكبر مكتبة ألعاب بأرخص سعر وأفضل خدمة",
   "notionPricesDb": "df5042fd-a36a-498d-98d1-7738ff819c4d",
   "notionAccountsDb": "6a14124b-8dbd-48b2-98ab-ecfabfea0bae",
   "contacts": {
@@ -11,6 +12,20 @@
   },
   "currency": "ج",
   "hideSoldOut": false,
+  "hero": [
+    { "name": "Grand Theft Auto VI", "title": "GTA VI", "text": "فايس سيتي مستنياك. أكبر لعبة في السنة متاحة دلوقتي على PS5", "shot": 0 },
+    { "name": "wolverine", "title": "Marvel's Wolverine", "text": "مخالب لوجان رجعت في مغامرة أكشن جديدة", "shot": 1 },
+    { "name": "Ghost of Yōtei", "title": "Ghost of Yōtei", "text": "رحلة انتقام في شمال اليابان، من صنّاع Ghost of Tsushima", "shot": 1 },
+    { "name": "Resident Evil Requiem Deluxe Edition", "title": "Resident Evil Requiem", "text": "رعب كابكوم الجديد، جاهز لو قلبك جامد", "shot": 0 },
+    { "name": "God of War Laufey™", "title": "God of War Laufey", "text": "فصل جديد من أسطورة كريتوس", "shot": 1 }
+  ],
+  "chips": [
+    { "label": "🔥 GTA VI", "match": "Grand Theft Auto VI" }
+  ],
+  "featured": [
+    "Grand Theft Auto VI",
+    "Grand Theft Auto VI: Ultimate Edition"
+  ],
   "refreshMinutes": 5,
   "pricing": {
     "r5": 1700,

@@ -378,5 +378,5 @@ const unique = games.filter((g) => { const k = cmp(g.name) + "|" + JSON.stringif
 
 await fs.mkdir(path.join(ROOT, "data"), { recursive: true });
 await fs.writeFile(META, JSON.stringify(meta));
-await fs.writeFile(OUT, JSON.stringify({ updatedAt: new Date().toISOString(), count: unique.length, games: unique }));
+await fs.writeFile(OUT, JSON.stringify({ updatedAt: new Date().toISOString(), dollar: DOLLAR, count: unique.length, games: unique }));
 console.log(`Dollar ${DOLLAR}. Done: ${unique.length} games written (${found} matched on PS Store, ${genresFetched} new genre lookups, ${autoPriced} priced automatically, ${raised} of them raised to stay profitable).`);
