@@ -4,7 +4,8 @@
  * ------------------------
  * Reads your games + selling prices from Notion (Prices (PS)) and which slots are in stock (PS ALL GAMES),
  * then adds from the PlayStation Store (US): cover image, genres and today's dollar price / discount.
- * Writes data/games.json, which the website (index.html) loads.  The Full Account price is NEVER written.
+ * Writes data/games.json, which the website (index.html) loads.  The Full Account price is written ONLY for the
+ * PS Plus plans in PLUS_FULL_ONLY (sold as Full Account only); games never show it.
  *
  *   NOTION_TOKEN=secret_xxx node scripts/build-data.mjs          # real run (GitHub Actions does this every 30 min)
  *   node scripts/build-data.mjs --sample                          # preview run using scripts/sample-notion.json
@@ -109,7 +110,8 @@ async function loadNotion() {
     return {
       id: pg.id, name: plain(title?.title).trim(),
       p5: numOf(prop(p, ["Primary PS5 Price"])), p4: numOf(prop(p, ["Primary PS4 Price"])), sec: numOf(prop(p, ["Secondary Price"])),
-      avail: { ps5: false, ps4: false, sec: false },
+      full: numOf(prop(p, ["Full Acc", "Full Account", "Full Acc Price"])),
+      avail: { ps5: false, ps4: false, sec: false, full: false },
     };
   }).filter((g) => g.name);
   // stock: available accounts per game (same rule the HEXA Companion uses)
@@ -126,6 +128,7 @@ async function loadNotion() {
         if (ok(["SEC"])) g.avail.sec = true;
         if (ok(["PRIMARY 4", "Primary 4"])) g.avail.ps4 = true;
         if (ok(["PRIMARY 5", "Primary 5"])) g.avail.ps5 = true;
+        if (ok(["FULL ACC", "Full Acc"])) g.avail.full = true;
       }
     }
   } catch (e) { console.warn("stock lookup failed, showing everything as available:", e.message); games.forEach((g) => (g.avail = null)); }
@@ -211,6 +214,8 @@ async function findProduct(name, g) {
 }
 
 // --------------------------------------------------------------- PlayStation Plus subscriptions
+// these plans are sold as Full Account only → the site shows just a Full Account button for them
+const PLUS_FULL_ONLY = { Essential: [1], Extra: [1], Deluxe: [1, 3, 12] };
 function plusInfo(name) {
   const m = String(name).match(/^plus\s+(e[a-z]*|extra|deluxe|premium)[a-z]*\s+(\d+)\s*months?/i);
   if (!m) return null;
@@ -333,6 +338,10 @@ const rows = await pool(notionGames, 6, async (g) => {
   const plus = plusInfo(g.name);
   if (plus) {
     row.name = plus.name; row.cover = "assets/psplus.png"; row.genres = ["اشتراك"]; row.platforms = ["PS4", "PS5"]; row.subscription = true;
+    if ((PLUS_FULL_ONLY[plus.tier] || []).includes(plus.months)) {
+      row.prices = { full: g.full ?? null };
+      row.avail = g.avail ? { full: g.avail.full } : null;
+    }
     return row;
   }
   try {
@@ -369,8 +378,8 @@ const rows = await pool(notionGames, 6, async (g) => {
 
 const HIDDEN = new Set((cfg.hidden || []).map((n) => cmp(n)));
 const games = rows.filter((r) => !HIDDEN.has(cmp(r.notionName)))
-  .filter((r) => r.prices.ps5 != null || r.prices.ps4 != null || r.prices.sec != null)
-  .filter((r) => !(cfg.hideSoldOut && r.avail && !r.avail.ps5 && !r.avail.ps4 && !r.avail.sec))
+  .filter((r) => r.prices.ps5 != null || r.prices.ps4 != null || r.prices.sec != null || r.prices.full != null)
+  .filter((r) => !(cfg.hideSoldOut && r.avail && !r.avail.ps5 && !r.avail.ps4 && !r.avail.sec && !r.avail.full))
   .sort((a, b) => a.name.localeCompare(b.name, "en"));
 // de-duplicate identical names (Notion sometimes has the same game twice)
 const seen = new Set();
